@@ -809,8 +809,8 @@ export function CarrierLookupTool({
 
         <div className="flex items-center justify-between flex-wrap gap-3">
           <p className="text-xs text-[#64748B]">
-            Queries live FMCSA QCMobile server-side endpoints when{" "}
-            <code>FMCSA_WEB_KEY</code> is configured.
+            Queries live FMCSA QCMobile carrier records securely via server-side
+            lookup.
           </p>
           <div className="flex rounded-xl border border-[#E2E8F0] p-1 bg-[#F8FAFC]">
             <button
