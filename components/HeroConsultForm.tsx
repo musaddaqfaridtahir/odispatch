@@ -125,7 +125,7 @@ export function HeroConsultForm() {
                 htmlFor="hero-name"
                 className="block text-xs font-semibold text-[#334155] mb-1"
               >
-                Your name <span className="text-[#EA580C]">*</span>
+                Your name <span className="text-[#D97706]">*</span>
               </label>
               <input
                 id="hero-name"
@@ -135,7 +135,7 @@ export function HeroConsultForm() {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Your Name"
-                className="w-full rounded-lg border border-[#CBD5E1] px-3.5 py-2.5 text-sm text-[#0F172A] placeholder:text-slate-400 focus:border-[#0F2544] focus:outline-none focus:ring-2 focus:ring-[#0F2544]/20"
+                className="w-full rounded-lg border border-[#CBD5E1] px-3.5 py-2.5 text-sm text-[#0F172A] placeholder:text-slate-400 focus:border-[#0772B8] focus:outline-none focus:ring-2 focus:ring-[#0772B8]/20"
               />
             </div>
             <div>
@@ -143,7 +143,7 @@ export function HeroConsultForm() {
                 htmlFor="hero-phone"
                 className="block text-xs font-semibold text-[#334155] mb-1"
               >
-                Phone number <span className="text-[#EA580C]">*</span>
+                Phone number <span className="text-[#D97706]">*</span>
               </label>
               <input
                 id="hero-phone"
@@ -153,7 +153,7 @@ export function HeroConsultForm() {
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="(512) 412-3340"
-                className="w-full rounded-lg border border-[#CBD5E1] px-3.5 py-2.5 text-sm text-[#0F172A] placeholder:text-slate-400 focus:border-[#0F2544] focus:outline-none focus:ring-2 focus:ring-[#0F2544]/20"
+                className="w-full rounded-lg border border-[#CBD5E1] px-3.5 py-2.5 text-sm text-[#0F172A] placeholder:text-slate-400 focus:border-[#0772B8] focus:outline-none focus:ring-2 focus:ring-[#0772B8]/20"
               />
             </div>
           </div>
@@ -172,7 +172,7 @@ export function HeroConsultForm() {
               value={mcNumber}
               onChange={(e) => setMcNumber(e.target.value)}
               placeholder="e.g. 123456"
-              className="w-full rounded-lg border border-[#CBD5E1] px-3.5 py-2.5 text-sm text-[#0F172A] placeholder:text-slate-400 focus:border-[#0F2544] focus:outline-none focus:ring-2 focus:ring-[#0F2544]/20"
+              className="w-full rounded-lg border border-[#CBD5E1] px-3.5 py-2.5 text-sm text-[#0F172A] placeholder:text-slate-400 focus:border-[#0772B8] focus:outline-none focus:ring-2 focus:ring-[#0772B8]/20"
             />
           </div>
 
@@ -197,11 +197,11 @@ export function HeroConsultForm() {
           </button>
 
           <p className="text-[11px] text-[#64748B] text-center flex items-center justify-center gap-1.5">
-            <Phone className="h-3 w-3 text-[#0F2544]" />
+            <Phone className="h-3 w-3 text-[#0772B8]" />
             Or call 24/7 dispatch directly:{" "}
             <a
               href={SITE.phoneHref}
-              className="font-semibold text-[#0F2544] hover:text-[#EA580C]"
+              className="font-semibold text-[#0772B8] hover:text-[#B45309]"
             >
               {SITE.phoneDisplay}
             </a>

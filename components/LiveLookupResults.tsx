@@ -161,10 +161,10 @@ export function LiveLookupResults({
     <div className="mt-6 rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-5 sm:p-6 shadow-sm">
       <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#E2E8F0]">
         <div className="flex items-center gap-2 text-sm font-bold text-[#0F172A]">
-          <Search className="h-4 w-4 text-[#EA580C]" />
+          <Search className="h-4 w-4 text-[#0772B8]" />
           <span>
             Live {type === "vin" ? "NHTSA VIN" : "FMCSA QCMobile"} Results for{" "}
-            <span className="font-mono text-[#0F2544]">
+            <span className="font-mono text-[#0772B8]">
               &ldquo;{trimmed}&rdquo;
             </span>
           </span>
@@ -177,7 +177,7 @@ export function LiveLookupResults({
                   ? `/vin/?q=${encodeURIComponent(trimmed)}`
                   : `/lookup/?type=${encodeURIComponent(type)}&q=${encodeURIComponent(trimmed)}`
               }
-              className="text-xs font-semibold text-[#EA580C] hover:underline"
+              className="text-xs font-semibold text-[#0772B8] hover:text-[#B45309] hover:underline"
             >
               Open full lookup view →
             </Link>
@@ -196,7 +196,7 @@ export function LiveLookupResults({
 
       {loading && (
         <div className="py-10 flex flex-col items-center justify-center gap-2 text-sm text-[#475569]">
-          <Loader2 className="h-6 w-6 animate-spin text-[#0F2544]" />
+          <Loader2 className="h-6 w-6 animate-spin text-[#0772B8]" />
           <span>
             Querying live {type === "vin" ? "NHTSA vPIC" : "FMCSA QCMobile"}{" "}
             records...
@@ -206,7 +206,7 @@ export function LiveLookupResults({
 
       {!loading && error && (
         <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-950 flex items-start gap-3">
-          <AlertCircle className="h-5 w-5 text-[#EA580C] flex-shrink-0 mt-0.5" />
+          <AlertCircle className="h-5 w-5 text-[#D97706] flex-shrink-0 mt-0.5" />
           <div>
             <p className="font-bold">
               {errorCode === "MISSING_API_KEY"
@@ -323,13 +323,13 @@ export function LiveLookupResults({
 
                 <div className="grid grid-cols-2 gap-2 text-xs text-[#334155] pt-1">
                   <div className="flex items-center gap-1.5">
-                    <ShieldCheck className="h-3.5 w-3.5 text-[#0F2544]" />
+                    <ShieldCheck className="h-3.5 w-3.5 text-[#0772B8]" />
                     <span>
                       USDOT: <strong>{c.dotNumber || "—"}</strong>
                     </span>
                   </div>
                   <div className="flex items-center gap-1.5">
-                    <Truck className="h-3.5 w-3.5 text-[#0F2544]" />
+                    <Truck className="h-3.5 w-3.5 text-[#0772B8]" />
                     <span>
                       Units: <strong>{c.totalPowerUnits ?? "—"}</strong> ·
                       Drivers: <strong>{c.totalDrivers ?? "—"}</strong>
@@ -337,7 +337,7 @@ export function LiveLookupResults({
                   </div>
                   {(c.phyCity || c.phyState) && (
                     <div className="col-span-2 flex items-start gap-1.5 text-[#475569]">
-                      <MapPin className="h-3.5 w-3.5 text-[#EA580C] flex-shrink-0 mt-0.5" />
+                      <MapPin className="h-3.5 w-3.5 text-[#D97706] flex-shrink-0 mt-0.5" />
                       <span>
                         {[c.phyStreet, c.phyCity, c.phyState, c.phyZip]
                           .filter(Boolean)
@@ -347,7 +347,7 @@ export function LiveLookupResults({
                   )}
                   {c.telephone && (
                     <div className="flex items-center gap-1.5 text-[#475569]">
-                      <Phone className="h-3.5 w-3.5 text-[#0F2544]" />
+                      <Phone className="h-3.5 w-3.5 text-[#0772B8]" />
                       <span>{c.telephone}</span>
                     </div>
                   )}

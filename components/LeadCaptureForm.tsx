@@ -136,7 +136,7 @@ export function LeadCaptureForm({
       <div className="grid sm:grid-cols-2 gap-4">
         <div>
           <label className="block text-xs font-semibold text-[#334155] mb-1.5">
-            Full Name <span className="text-[#EA580C]">*</span>
+            Full Name <span className="text-[#D97706]">*</span>
           </label>
           <input
             type="text"
@@ -145,12 +145,12 @@ export function LeadCaptureForm({
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="John Smith"
-            className="w-full rounded-xl border border-[#CBD5E1] bg-white px-4 py-2.5 text-sm text-[#0F172A] placeholder:text-slate-400 focus:border-[#0F2544] focus:outline-none focus:ring-2 focus:ring-[#0F2544]/20"
+            className="w-full rounded-xl border border-[#CBD5E1] bg-white px-4 py-2.5 text-sm text-[#0F172A] placeholder:text-slate-400 focus:border-[#0772B8] focus:outline-none focus:ring-2 focus:ring-[#0772B8]/20"
           />
         </div>
         <div>
           <label className="block text-xs font-semibold text-[#334155] mb-1.5">
-            Email Address <span className="text-[#EA580C]">*</span>
+            Email Address <span className="text-[#D97706]">*</span>
           </label>
           <input
             type="email"
@@ -158,7 +158,7 @@ export function LeadCaptureForm({
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="john@example.com"
-            className="w-full rounded-xl border border-[#CBD5E1] bg-white px-4 py-2.5 text-sm text-[#0F172A] placeholder:text-slate-400 focus:border-[#0F2544] focus:outline-none focus:ring-2 focus:ring-[#0F2544]/20"
+            className="w-full rounded-xl border border-[#CBD5E1] bg-white px-4 py-2.5 text-sm text-[#0F172A] placeholder:text-slate-400 focus:border-[#0772B8] focus:outline-none focus:ring-2 focus:ring-[#0772B8]/20"
           />
         </div>
       </div>
@@ -166,7 +166,7 @@ export function LeadCaptureForm({
       <div className="grid sm:grid-cols-2 gap-4">
         <div>
           <label className="block text-xs font-semibold text-[#334155] mb-1.5">
-            Phone Number <span className="text-[#EA580C]">*</span>
+            Phone Number <span className="text-[#D97706]">*</span>
           </label>
           <input
             type="tel"
@@ -175,7 +175,7 @@ export function LeadCaptureForm({
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
             placeholder="(512) 412-3340"
-            className="w-full rounded-xl border border-[#CBD5E1] bg-white px-4 py-2.5 text-sm text-[#0F172A] placeholder:text-slate-400 focus:border-[#0F2544] focus:outline-none focus:ring-2 focus:ring-[#0F2544]/20"
+            className="w-full rounded-xl border border-[#CBD5E1] bg-white px-4 py-2.5 text-sm text-[#0F172A] placeholder:text-slate-400 focus:border-[#0772B8] focus:outline-none focus:ring-2 focus:ring-[#0772B8]/20"
           />
         </div>
         <div>
@@ -188,7 +188,7 @@ export function LeadCaptureForm({
             value={company}
             onChange={(e) => setCompany(e.target.value)}
             placeholder="Your Trucking Company LLC"
-            className="w-full rounded-xl border border-[#CBD5E1] bg-white px-4 py-2.5 text-sm text-[#0F172A] placeholder:text-slate-400 focus:border-[#0F2544] focus:outline-none focus:ring-2 focus:ring-[#0F2544]/20"
+            className="w-full rounded-xl border border-[#CBD5E1] bg-white px-4 py-2.5 text-sm text-[#0F172A] placeholder:text-slate-400 focus:border-[#0772B8] focus:outline-none focus:ring-2 focus:ring-[#0772B8]/20"
           />
         </div>
       </div>
@@ -203,7 +203,7 @@ export function LeadCaptureForm({
               <select
                 value={equipmentType}
                 onChange={(e) => setEquipmentType(e.target.value)}
-                className="w-full rounded-xl border border-[#CBD5E1] bg-white px-4 py-2.5 text-sm text-[#0F172A] focus:border-[#0F2544] focus:outline-none focus:ring-2 focus:ring-[#0F2544]/20"
+                className="w-full rounded-xl border border-[#CBD5E1] bg-white px-4 py-2.5 text-sm text-[#0F172A] focus:border-[#0772B8] focus:outline-none focus:ring-2 focus:ring-[#0772B8]/20"
               >
                 <option value="">Select if you have a truck</option>
                 <option value="Dry Van">Dry Van</option>
@@ -231,7 +231,7 @@ export function LeadCaptureForm({
                 value={mcNumber}
                 onChange={(e) => setMcNumber(e.target.value)}
                 placeholder="e.g. 123456"
-                className="w-full rounded-xl border border-[#CBD5E1] bg-white px-4 py-2.5 text-sm text-[#0F172A] placeholder:text-slate-400 focus:border-[#0F2544] focus:outline-none focus:ring-2 focus:ring-[#0F2544]/20"
+                className="w-full rounded-xl border border-[#CBD5E1] bg-white px-4 py-2.5 text-sm text-[#0F172A] placeholder:text-slate-400 focus:border-[#0772B8] focus:outline-none focus:ring-2 focus:ring-[#0772B8]/20"
               />
             </div>
           )}
@@ -241,13 +241,13 @@ export function LeadCaptureForm({
       {showReason && (
         <div>
           <label className="block text-xs font-semibold text-[#334155] mb-1.5">
-            Reason for contacting <span className="text-[#EA580C]">*</span>
+            Reason for contacting <span className="text-[#D97706]">*</span>
           </label>
           <select
             required
             value={reason}
             onChange={(e) => setReason(e.target.value)}
-            className="w-full rounded-xl border border-[#CBD5E1] bg-white px-4 py-2.5 text-sm text-[#0F172A] focus:border-[#0F2544] focus:outline-none focus:ring-2 focus:ring-[#0F2544]/20"
+            className="w-full rounded-xl border border-[#CBD5E1] bg-white px-4 py-2.5 text-sm text-[#0F172A] focus:border-[#0772B8] focus:outline-none focus:ring-2 focus:ring-[#0772B8]/20"
           >
             <option value="">Select a reason</option>
             <option value="Dispatch for my truck(s)">Dispatch for my truck(s)</option>
@@ -280,7 +280,7 @@ export function LeadCaptureForm({
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           placeholder="Tell us about your equipment, preferred lanes, and what support you need..."
-          className="w-full rounded-xl border border-[#CBD5E1] bg-white px-4 py-2.5 text-sm text-[#0F172A] placeholder:text-slate-400 focus:border-[#0F2544] focus:outline-none focus:ring-2 focus:ring-[#0F2544]/20"
+          className="w-full rounded-xl border border-[#CBD5E1] bg-white px-4 py-2.5 text-sm text-[#0F172A] placeholder:text-slate-400 focus:border-[#0772B8] focus:outline-none focus:ring-2 focus:ring-[#0772B8]/20"
         />
       </div>
 

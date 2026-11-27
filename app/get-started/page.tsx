@@ -72,7 +72,7 @@ export default function GetStartedPage() {
     <>
       <section className="gradient-dark text-white py-16 md:py-22">
         <div className="container-wide text-center max-w-4xl mx-auto">
-          <div className="inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/15 px-4 py-1.5 text-xs font-semibold text-[#FB923C]">
+          <div className="inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/15 px-4 py-1.5 text-xs font-semibold text-[#FEA500]">
             <Clock className="h-3.5 w-3.5" />
             Typical setup time: 24–48 hours
           </div>
@@ -106,15 +106,15 @@ export default function GetStartedPage() {
       <section className="section-padding bg-white border-b border-[#E2E8F0]">
         <div className="container-wide max-w-4xl">
           <div className="rounded-2xl border border-[#CBD5E1] bg-[#F8FAFC] p-6 sm:p-8">
-            <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#0F2544]">
-              <Zap className="h-4 w-4 text-[#EA580C]" />
+            <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#0772B8]">
+              <Zap className="h-4 w-4 text-[#D97706]" />
               Quick Overview
             </div>
             <p className="mt-3 text-sm sm:text-base text-[#334155] leading-relaxed">
               Call{" "}
               <a
                 href={SITE.phoneHref}
-                className="font-bold text-[#EA580C] underline"
+                className="font-bold text-[#0772B8] underline"
               >
                 {SITE.phoneDisplay}
               </a>{" "}
@@ -176,7 +176,7 @@ export default function GetStartedPage() {
                 >
                   {s.n}
                 </span>
-                <div className="h-10 w-10 rounded-xl bg-[#0F2544] text-white font-extrabold flex items-center justify-center text-sm">
+                <div className="h-10 w-10 rounded-xl bg-[#0772B8] text-white font-extrabold flex items-center justify-center text-sm">
                   {s.n}
                 </div>
                 <h3 className="mt-4 text-lg font-bold text-[#0F172A]">
@@ -185,7 +185,7 @@ export default function GetStartedPage() {
                 <p className="mt-2 text-sm text-[#475569] leading-relaxed">
                   {s.desc}
                 </p>
-                <span className="inline-block mt-4 text-xs font-semibold text-[#EA580C] bg-orange-50 px-2.5 py-1 rounded-full">
+                <span className="inline-block mt-4 text-xs font-semibold text-[#B45309] bg-[#FFF8EB] px-2.5 py-1 rounded-full">
                   {s.badge}
                 </span>
               </div>
@@ -198,7 +198,7 @@ export default function GetStartedPage() {
       <section className="section-padding bg-[#F8FAFC]">
         <div className="container-wide max-w-5xl">
           <div className="text-center max-w-2xl mx-auto">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#EA580C]">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#B45309]">
               Onboarding Checklist
             </span>
             <h2 className="mt-1 text-3xl font-bold text-[#0F172A]">
@@ -216,7 +216,7 @@ export default function GetStartedPage() {
                 key={doc.title}
                 className="bg-white rounded-2xl border border-[#E2E8F0] p-5"
               >
-                <FileCheck2 className="h-5 w-5 text-[#0F2544] mb-2.5" />
+                <FileCheck2 className="h-5 w-5 text-[#0772B8] mb-2.5" />
                 <h3 className="font-bold text-[#0F172A] text-sm">
                   {doc.title}
                 </h3>
@@ -232,7 +232,7 @@ export default function GetStartedPage() {
             $250.{" "}
             <Link
               href="/services/#mc-setup"
-              className="font-bold text-[#EA580C] hover:underline"
+              className="font-bold text-[#0772B8] hover:underline"
             >
               Learn more about MC setup →
             </Link>
@@ -271,16 +271,16 @@ export default function GetStartedPage() {
                 <div className="mt-4 space-y-3 text-sm">
                   <a
                     href={SITE.phoneHref}
-                    className="flex items-center gap-3 p-3 rounded-xl bg-[#0F2544] text-white font-bold hover:bg-[#163561] transition-colors"
+                    className="flex items-center gap-3 p-3 rounded-xl bg-[#0772B8] text-white font-bold hover:bg-[#055A94] transition-colors"
                   >
-                    <Phone className="h-4 w-4 text-[#FB923C]" />
+                    <Phone className="h-4 w-4 text-[#FEA500]" />
                     Call {SITE.phoneDisplay}
                   </a>
                   <a
                     href={`mailto:${SITE.email}`}
                     className="flex items-center gap-3 p-3 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-[#0F172A] font-semibold hover:bg-[#F1F5F9] transition-colors"
                   >
-                    <Mail className="h-4 w-4 text-[#EA580C]" />
+                    <Mail className="h-4 w-4 text-[#0772B8]" />
                     Email Documents: {SITE.email}
                   </a>
                 </div>
@@ -299,7 +299,7 @@ export default function GetStartedPage() {
                       <span className="font-medium text-[#334155]">
                         {eq.shortName}
                       </span>
-                      <span className="font-bold text-[#EA580C]">
+                      <span className="font-bold text-[#B45309]">
                         ${eq.rateNumeric}/wk
                       </span>
                     </div>

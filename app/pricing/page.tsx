@@ -49,11 +49,11 @@ export default function PricingPage() {
           </p>
           <div className="mt-6 inline-flex flex-wrap items-center justify-center gap-3 rounded-full bg-white/10 border border-white/15 px-5 py-2.5 text-sm">
             <span>
-              <strong className="text-[#FB923C]">Semi:</strong> $250/wk
+              <strong className="text-[#FEA500]">Semi:</strong> $250/wk
             </span>
             <span className="text-slate-400">·</span>
             <span>
-              <strong className="text-[#FB923C]">Box / Hotshot:</strong>{" "}
+              <strong className="text-[#FEA500]">Box / Hotshot:</strong>{" "}
               $350/wk
             </span>
           </div>
@@ -63,8 +63,8 @@ export default function PricingPage() {
       <section className="section-padding bg-white border-b border-[#E2E8F0]">
         <div className="container-wide max-w-4xl">
           <div className="rounded-2xl border border-[#CBD5E1] bg-[#F8FAFC] p-6 sm:p-8">
-            <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#0F2544]">
-              <Zap className="h-4 w-4 text-[#EA580C]" />
+            <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#0772B8]">
+              <Zap className="h-4 w-4 text-[#D97706]" />
               Pricing Summary
             </div>
             <p className="mt-3 text-sm sm:text-base text-[#334155] leading-relaxed">
@@ -75,7 +75,7 @@ export default function PricingPage() {
               Start with a 3-day free trial by calling{" "}
               <a
                 href={SITE.phoneHref}
-                className="font-bold text-[#EA580C] hover:underline"
+                className="font-bold text-[#0772B8] hover:underline"
               >
                 {SITE.phoneDisplay}
               </a>
@@ -97,8 +97,8 @@ export default function PricingPage() {
           </div>
 
           <div className="mt-12 grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
-            <div className="rounded-2xl border-2 border-[#0F2544] bg-white p-8 shadow-xl">
-              <span className="inline-block rounded-full bg-[#0F2544] text-white text-xs font-bold px-3.5 py-1">
+            <div className="rounded-2xl border-2 border-[#0772B8] bg-white p-8 shadow-xl">
+              <span className="inline-block rounded-full bg-[#0772B8] text-white text-xs font-bold px-3.5 py-1">
                 Class 8 Semi Plan
               </span>
               <h3 className="mt-4 text-2xl font-bold text-[#0F172A]">
@@ -108,7 +108,7 @@ export default function PricingPage() {
                 Dry Van · Reefer · Flatbed · Step Deck · Power Only
               </p>
               <div className="mt-6 flex items-baseline gap-2">
-                <span className="text-5xl font-extrabold text-[#0F2544]">
+                <span className="text-5xl font-extrabold text-[#0772B8]">
                   $250
                 </span>
                 <span className="text-[#64748B] font-semibold">/week</span>
@@ -146,7 +146,7 @@ export default function PricingPage() {
             </div>
 
             <div className="rounded-2xl border border-[#CBD5E1] bg-white p-8 shadow-md">
-              <span className="inline-block rounded-full bg-orange-50 text-[#EA580C] border border-orange-200 text-xs font-bold px-3.5 py-1">
+              <span className="inline-block rounded-full bg-[#FFF8EB] text-[#B45309] border border-[#FCD385] text-xs font-bold px-3.5 py-1">
                 Expedite &amp; LTL Specialists
               </span>
               <h3 className="mt-4 text-2xl font-bold text-[#0F172A]">
@@ -237,7 +237,7 @@ export default function PricingPage() {
                   <span>Weekly gross</span>
                   <span className="font-bold">$6,000</span>
                 </div>
-                <div className="flex justify-between text-[#0F2544]">
+                <div className="flex justify-between text-[#0772B8]">
                   <span>Dispatch fee (flat)</span>
                   <span className="font-bold">-$250</span>
                 </div>
@@ -249,7 +249,7 @@ export default function PricingPage() {
             </div>
           </div>
 
-          <div className="mt-6 rounded-2xl bg-[#0F2544] text-white p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+          <div className="mt-6 rounded-2xl bg-[#06386B] text-white p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
             <div>
               <div className="text-xl sm:text-2xl font-extrabold">
                 Save $230/week — $11,960/year on a single truck
@@ -291,7 +291,7 @@ export default function PricingPage() {
                 <p className="text-xs text-[#475569] mt-1.5 flex-1">
                   {svc.description}
                 </p>
-                <div className="mt-3 text-sm font-bold text-[#EA580C]">
+                <div className="mt-3 text-sm font-bold text-[#B45309]">
                   {svc.price}
                 </div>
               </Link>
@@ -299,7 +299,7 @@ export default function PricingPage() {
           </div>
 
           <div className="mt-10 rounded-2xl bg-[#F8FAFC] border border-[#CBD5E1] p-6 flex items-start gap-3">
-            <ShieldAlert className="h-5 w-5 text-[#EA580C] flex-shrink-0 mt-0.5" />
+            <ShieldAlert className="h-5 w-5 text-[#D97706] flex-shrink-0 mt-0.5" />
             <div className="text-sm text-[#334155]">
               <strong className="text-[#0F172A]">
                 Watch out for teaser 2%–3% dispatch promises:
@@ -329,7 +329,7 @@ export default function PricingPage() {
                   <th className="py-3.5 px-4 font-bold">Equipment</th>
                   <th className="py-3.5 px-4 font-bold">Spot Rate</th>
                   <th className="py-3.5 px-4 font-bold">Benchmark Source</th>
-                  <th className="py-3.5 px-4 font-bold text-[#EA580C]">
+                  <th className="py-3.5 px-4 font-bold text-[#0772B8]">
                     Our Fee
                   </th>
                   <th className="py-3.5 px-4 font-bold">Avg Gross/Wk</th>
@@ -341,7 +341,7 @@ export default function PricingPage() {
                     <td className="py-3 px-4 font-semibold">
                       <Link
                         href={`/dispatch/${eq.slug}/`}
-                        className="text-[#0F172A] hover:text-[#EA580C]"
+                        className="text-[#0F172A] hover:text-[#0772B8]"
                       >
                         {eq.shortName}
                       </Link>
@@ -350,7 +350,7 @@ export default function PricingPage() {
                     <td className="py-3 px-4 text-[#64748B] text-xs">
                       {eq.spotSource}
                     </td>
-                    <td className="py-3 px-4 font-bold text-[#EA580C]">
+                    <td className="py-3 px-4 font-bold text-[#B45309]">
                       ${eq.rateNumeric}/wk
                     </td>
                     <td className="py-3 px-4 font-medium">

@@ -36,7 +36,7 @@ export function DirectoryLookupBar() {
           aria-label="Lookup type"
           value={type}
           onChange={(e) => setType(e.target.value as LookupKind)}
-          className="rounded-xl border border-[#CBD5E1] bg-white px-4 py-3 text-sm font-medium text-[#0F172A] focus:border-[#0F2544] focus:outline-none focus:ring-2 focus:ring-[#0F2544]/20 sm:w-48"
+          className="rounded-xl border border-[#CBD5E1] bg-white px-4 py-3 text-sm font-medium text-[#0F172A] focus:border-[#0772B8] focus:outline-none focus:ring-2 focus:ring-[#0772B8]/20 sm:w-48"
         >
           <option value="usdot">USDOT number</option>
           <option value="mc">MC / docket number</option>
@@ -52,7 +52,7 @@ export function DirectoryLookupBar() {
             onChange={(e) => setInputVal(e.target.value)}
             placeholder={PLACEHOLDERS[type]}
             aria-label="Search value"
-            className="w-full rounded-xl border border-[#CBD5E1] bg-white pl-10 pr-4 py-3 text-sm text-[#0F172A] placeholder:text-slate-400 focus:border-[#0F2544] focus:outline-none focus:ring-2 focus:ring-[#0F2544]/20"
+            className="w-full rounded-xl border border-[#CBD5E1] bg-white pl-10 pr-4 py-3 text-sm text-[#0F172A] placeholder:text-slate-400 focus:border-[#0772B8] focus:outline-none focus:ring-2 focus:ring-[#0772B8]/20"
           />
         </div>
 

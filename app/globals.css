@@ -5,17 +5,17 @@
   --font-heading: "Inter Variable", "Inter", system-ui, -apple-system, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 
-  /* Primary Brand Color: Deep Freight Navy (#0F2544 / hover #163561) */
-  --color-primary-50: #f0f5fa;
-  --color-primary-100: #dce7f4;
-  --color-primary-200: #bfd3eb;
-  --color-primary-300: #93b4dd;
-  --color-primary-400: #5c88c4;
-  --color-primary-500: #2f5c99;
-  --color-primary-600: #0F2544;
-  --color-primary-700: #163561;
-  --color-primary-800: #0B1B33;
-  --color-primary-900: #071224;
+  /* Primary Brand Color: Logo Transport Blue (#0772B8 / Deep #06386B) */
+  --color-primary-50: #EBF5FC;
+  --color-primary-100: #D4EBFA;
+  --color-primary-200: #A9D6F5;
+  --color-primary-300: #6EB9EE;
+  --color-primary-400: #3399E0;
+  --color-primary-500: #0772B8;
+  --color-primary-600: #0772B8;
+  --color-primary-700: #055A94;
+  --color-primary-800: #06386B;
+  --color-primary-900: #041E3A;
 
   /* Secondary Surface / Cool Slate */
   --color-secondary-50: #F8FAFC;
@@ -29,16 +29,16 @@
   --color-secondary-800: #1E293B;
   --color-secondary-900: #0F172A;
 
-  /* Accent / Primary CTA Color: Safety Orange (#EA580C / hover #C2410C) */
-  --color-accent-50: #fff7ed;
-  --color-accent-100: #ffedd5;
-  --color-accent-200: #fed7aa;
-  --color-accent-300: #fdba74;
-  --color-accent-400: #fb923c;
-  --color-accent-500: #EA580C;
-  --color-accent-600: #C2410C;
-  --color-accent-700: #9a3412;
-  --color-accent-800: #7c2d12;
+  /* Accent / Primary CTA Color: Logo Amber Gold (#FEA500 / Hover #E08E00) */
+  --color-accent-50: #FFF8EB;
+  --color-accent-100: #FEEBC8;
+  --color-accent-200: #FCD385;
+  --color-accent-300: #FDBA4D;
+  --color-accent-400: #FEA500;
+  --color-accent-500: #FEA500;
+  --color-accent-600: #E08E00;
+  --color-accent-700: #B45309;
+  --color-accent-800: #854D0E;
 }
 
 @layer base {
@@ -100,16 +100,16 @@
 }
 
 .gradient-dark {
-  background: linear-gradient(135deg, #071224 0%, #0F2544 55%, #163561 100%);
+  background: linear-gradient(135deg, #041E3A 0%, #06386B 55%, #0772B8 100%);
 }
 
 .gradient-hero {
-  background: linear-gradient(180deg, #071224 0%, #0F2544 100%);
+  background: linear-gradient(180deg, #041E3A 0%, #06386B 100%);
   position: relative;
 }
 
 .gradient-primary {
-  background: linear-gradient(135deg, #0F2544 0%, #163561 100%);
+  background: linear-gradient(135deg, #054D80 0%, #0772B8 100%);
 }
 
 .btn {
@@ -139,14 +139,14 @@
   white-space: nowrap;
   cursor: pointer;
   color: #ffffff;
-  background-color: #0F2544;
-  box-shadow: 0 4px 14px rgba(15, 37, 68, 0.25);
+  background-color: #0772B8;
+  box-shadow: 0 4px 14px rgba(7, 114, 184, 0.28);
   transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .btn-primary:hover {
-  background-color: #163561;
-  box-shadow: 0 6px 20px rgba(15, 37, 68, 0.32);
+  background-color: #055A94;
+  box-shadow: 0 6px 20px rgba(7, 114, 184, 0.36);
 }
 
 .btn-primary:active {
@@ -182,15 +182,15 @@
   font-weight: 700;
   white-space: nowrap;
   cursor: pointer;
-  color: #ffffff;
-  background-color: #EA580C;
-  box-shadow: 0 4px 14px rgba(234, 88, 12, 0.35);
+  color: #0F172A;
+  background-color: #FEA500;
+  box-shadow: 0 4px 14px rgba(254, 165, 0, 0.32);
   transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .btn-accent:hover {
-  background-color: #C2410C;
-  box-shadow: 0 6px 18px rgba(194, 65, 12, 0.4);
+  background-color: #E08E00;
+  box-shadow: 0 6px 18px rgba(224, 142, 0, 0.4);
 }
 
 .btn-accent:active {
@@ -224,6 +224,6 @@
 }
 
 .card-hover:hover {
-  box-shadow: 0 18px 25px -5px rgba(15, 37, 68, 0.1), 0 8px 10px -6px rgba(15, 37, 68, 0.06);
+  box-shadow: 0 18px 25px -5px rgba(7, 114, 184, 0.14), 0 8px 10px -6px rgba(7, 114, 184, 0.08);
   transform: translateY(-2px);
 }

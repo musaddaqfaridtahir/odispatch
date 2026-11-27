@@ -98,7 +98,7 @@ export function CostPerMileCalculator() {
       </div>
 
       <div className="lg:col-span-5 rounded-2xl gradient-dark text-white p-6 sm:p-7 space-y-4">
-        <div className="text-xs font-bold uppercase tracking-wider text-[#FB923C]">
+        <div className="text-xs font-bold uppercase tracking-wider text-[#FEA500]">
           Your Break-Even Cost Per Mile
         </div>
         <div className="text-5xl font-extrabold">${totalCpm.toFixed(2)}/mi</div>
@@ -151,7 +151,7 @@ export function DispatchSavingsCalculator() {
             onClick={() => setTruckType("semi")}
             className={`flex-1 py-2.5 rounded-xl font-semibold text-sm border ${
               truckType === "semi"
-                ? "bg-[#0F2544] text-white border-[#0F2544]"
+                ? "bg-[#0772B8] text-white border-[#0772B8]"
                 : "bg-[#F8FAFC] text-[#334155] border-[#E2E8F0]"
             }`}
           >
@@ -162,7 +162,7 @@ export function DispatchSavingsCalculator() {
             onClick={() => setTruckType("box")}
             className={`flex-1 py-2.5 rounded-xl font-semibold text-sm border ${
               truckType === "box"
-                ? "bg-[#0F2544] text-white border-[#0F2544]"
+                ? "bg-[#0772B8] text-white border-[#0772B8]"
                 : "bg-[#F8FAFC] text-[#334155] border-[#E2E8F0]"
             }`}
           >
@@ -173,7 +173,7 @@ export function DispatchSavingsCalculator() {
         <div>
           <div className="flex justify-between text-sm font-semibold mb-1.5">
             <span>Weekly Gross Revenue</span>
-            <span className="text-[#EA580C]">
+            <span className="text-[#B45309]">
               ${weeklyGross.toLocaleString()}/wk
             </span>
           </div>
@@ -184,14 +184,14 @@ export function DispatchSavingsCalculator() {
             step={250}
             value={weeklyGross}
             onChange={(e) => setWeeklyGross(Number(e.target.value))}
-            className="w-full accent-[#EA580C]"
+            className="w-full accent-[#FEA500]"
           />
         </div>
 
         <div>
           <div className="flex justify-between text-sm font-semibold mb-1.5">
             <span>Percentage Dispatcher Fee</span>
-            <span className="text-[#EA580C]">{commissionPct}%</span>
+            <span className="text-[#B45309]">{commissionPct}%</span>
           </div>
           <input
             type="range"
@@ -200,14 +200,14 @@ export function DispatchSavingsCalculator() {
             step={1}
             value={commissionPct}
             onChange={(e) => setCommissionPct(Number(e.target.value))}
-            className="w-full accent-[#EA580C]"
+            className="w-full accent-[#FEA500]"
           />
         </div>
       </div>
 
       <div className="lg:col-span-6 rounded-2xl gradient-primary text-white p-6 sm:p-8 flex flex-col justify-between">
         <div>
-          <div className="text-xs font-bold uppercase tracking-wider text-[#FB923C]">
+          <div className="text-xs font-bold uppercase tracking-wider text-[#FEA500]">
             Estimated Savings With odispatch.us
           </div>
           <div className="mt-2 text-4xl sm:text-5xl font-extrabold">
@@ -283,7 +283,7 @@ export function FuelCostCalculator() {
       </div>
 
       <div className="rounded-2xl gradient-dark text-white p-6 space-y-4">
-        <div className="text-xs font-bold uppercase text-[#FB923C]">
+        <div className="text-xs font-bold uppercase text-[#FEA500]">
           Estimated Trip Fuel Cost
         </div>
         <div className="text-5xl font-extrabold">${totalCost.toFixed(2)}</div>
@@ -354,7 +354,7 @@ export function DeadheadCalculator() {
       </div>
 
       <div className="rounded-2xl gradient-dark text-white p-6 space-y-4">
-        <div className="text-xs font-bold uppercase text-[#FB923C]">
+        <div className="text-xs font-bold uppercase text-[#FEA500]">
           True Effective Rate (All Miles)
         </div>
         <div className="text-5xl font-extrabold">${trueRpm.toFixed(2)}/mi</div>
@@ -442,7 +442,7 @@ export function IftaCalculator() {
       </div>
 
       <div className="rounded-2xl gradient-dark text-white p-6 space-y-4">
-        <div className="text-xs font-bold uppercase text-[#FB923C]">
+        <div className="text-xs font-bold uppercase text-[#FEA500]">
           Estimated Net Jurisdiction Balance
         </div>
         <div className="text-4xl sm:text-5xl font-extrabold">
@@ -548,7 +548,7 @@ export function EarningsCalculator() {
       </div>
 
       <div className="rounded-2xl gradient-dark text-white p-6 space-y-4">
-        <div className="text-xs font-bold uppercase text-[#FB923C]">
+        <div className="text-xs font-bold uppercase text-[#FEA500]">
           Estimated Net Weekly Take-Home (Before Taxes)
         </div>
         <div className="text-5xl font-extrabold">${netWeekly.toFixed(0)}/wk</div>
@@ -567,7 +567,7 @@ export function EarningsCalculator() {
           </div>
           <div className="flex justify-between">
             <span className="text-slate-300">odispatch Flat Rate</span>
-            <span className="font-bold text-[#FB923C]">-$250</span>
+            <span className="font-bold text-[#FEA500]">-$250</span>
           </div>
           <div className="flex justify-between pt-2 border-t border-white/15 font-bold">
             <span>Projected 50-Wk Annual Net</span>
@@ -687,7 +687,7 @@ export function InvoiceGenerator() {
             <h3 className="text-2xl font-extrabold text-[#0F172A]">
               FREIGHT INVOICE
             </h3>
-            <p className="text-sm font-semibold text-[#0F2544] mt-1">
+            <p className="text-sm font-semibold text-[#0772B8] mt-1">
               {carrierName}
             </p>
             <p className="text-xs text-[#64748B]">{mcNumber}</p>
@@ -741,9 +741,9 @@ export function InvoiceGenerator() {
           </tbody>
         </table>
 
-        <div className="mt-6 pt-4 border-t-2 border-[#0F2544] flex justify-between items-center text-lg font-extrabold">
+        <div className="mt-6 pt-4 border-t-2 border-[#0772B8] flex justify-between items-center text-lg font-extrabold">
           <span>Total Due</span>
-          <span className="text-[#EA580C]">${total.toFixed(2)}</span>
+          <span className="text-[#B45309]">${total.toFixed(2)}</span>
         </div>
       </div>
     </div>
@@ -818,7 +818,7 @@ export function CarrierLookupTool({
               onClick={() => setTab("live")}
               className={`px-3.5 py-1.5 rounded-lg text-xs font-bold ${
                 tab === "live"
-                  ? "bg-white text-[#0F2544] shadow-xs"
+                  ? "bg-white text-[#0772B8] shadow-xs"
                   : "text-[#64748B]"
               }`}
             >
@@ -829,7 +829,7 @@ export function CarrierLookupTool({
               onClick={() => setTab("brokers")}
               className={`px-3.5 py-1.5 rounded-lg text-xs font-bold ${
                 tab === "brokers"
-                  ? "bg-white text-[#0F2544] shadow-xs"
+                  ? "bg-white text-[#0772B8] shadow-xs"
                   : "text-[#64748B]"
               }`}
             >

@@ -66,8 +66,8 @@ export function Header() {
         ref={navRef}
         className="sticky top-0 z-50 transition-all duration-300 bg-white border-b border-[#E2E8F0] shadow-xs"
       >
-        {/* Top Deep Freight Navy utility bar */}
-        <div className="bg-[#0F2544] text-white py-2">
+        {/* Top Deep Logo Blue utility bar */}
+        <div className="bg-[#06386B] text-white py-2">
           <div className="container-wide flex items-center justify-between text-sm">
             <p className="hidden sm:flex items-center gap-2">
               <span className="inline-flex items-center gap-1.5 bg-white/10 px-2.5 py-0.5 rounded-full text-xs font-medium">
@@ -82,9 +82,9 @@ export function Header() {
             <div className="flex items-center gap-4 mx-auto sm:mx-0">
               <a
                 href={SITE.phoneHref}
-                className="flex items-center gap-2 hover:text-[#FB923C] transition-colors font-semibold group text-xs sm:text-sm"
+                className="flex items-center gap-2 hover:text-[#FEA500] transition-colors font-semibold group text-xs sm:text-sm"
               >
-                <span className="p-1 bg-white/10 rounded-full group-hover:bg-[#EA580C] transition-colors">
+                <span className="p-1 bg-white/10 rounded-full group-hover:bg-[#FEA500] group-hover:text-[#0F172A] transition-colors">
                   <Phone className="h-3.5 w-3.5" aria-hidden="true" />
                 </span>
                 {SITE.phoneDisplay}
@@ -92,7 +92,7 @@ export function Header() {
               <span className="hidden md:inline text-slate-500">|</span>
               <a
                 href={`mailto:${SITE.email}`}
-                className="hidden md:inline hover:text-[#FB923C] transition-colors text-xs sm:text-sm text-slate-200"
+                className="hidden md:inline hover:text-[#FEA500] transition-colors text-xs sm:text-sm text-slate-200"
               >
                 {SITE.email}
               </a>
@@ -121,8 +121,8 @@ export function Header() {
                   }
                   className={`flex items-center gap-1 px-3 py-2 rounded-lg text-sm font-medium transition-all ${
                     openMenu === "dispatch"
-                      ? "bg-[#F0F5FA] text-[#0F2544]"
-                      : "text-[#334155] hover:text-[#0F2544] hover:bg-[#F8FAFC]"
+                      ? "bg-[#EBF5FC] text-[#0772B8]"
+                      : "text-[#334155] hover:text-[#0772B8] hover:bg-[#F8FAFC]"
                   }`}
                 >
                   Dispatch
@@ -145,8 +145,8 @@ export function Header() {
                   }
                   className={`flex items-center gap-1 px-3 py-2 rounded-lg text-sm font-medium transition-all ${
                     openMenu === "resources"
-                      ? "bg-[#F0F5FA] text-[#0F2544]"
-                      : "text-[#334155] hover:text-[#0F2544] hover:bg-[#F8FAFC]"
+                      ? "bg-[#EBF5FC] text-[#0772B8]"
+                      : "text-[#334155] hover:text-[#0772B8] hover:bg-[#F8FAFC]"
                   }`}
                 >
                   Resources
@@ -169,8 +169,8 @@ export function Header() {
                   }
                   className={`flex items-center gap-1 px-3 py-2 rounded-lg text-sm font-medium transition-all ${
                     openMenu === "services"
-                      ? "bg-[#F0F5FA] text-[#0F2544]"
-                      : "text-[#334155] hover:text-[#0F2544] hover:bg-[#F8FAFC]"
+                      ? "bg-[#EBF5FC] text-[#0772B8]"
+                      : "text-[#334155] hover:text-[#0772B8] hover:bg-[#F8FAFC]"
                   }`}
                 >
                   Services
@@ -195,7 +195,7 @@ export function Header() {
                             <span className="text-sm font-semibold text-[#0F172A]">
                               {svc.title}
                             </span>
-                            <span className="text-xs font-semibold text-[#EA580C]">
+                            <span className="text-xs font-semibold text-[#B45309]">
                               {svc.price}
                             </span>
                           </div>
@@ -209,7 +209,7 @@ export function Header() {
                       <Link
                         href="/services/"
                         onClick={closeAll}
-                        className="flex items-center justify-between px-2.5 py-1.5 text-sm font-semibold text-[#0F2544] hover:text-[#EA580C]"
+                        className="flex items-center justify-between px-2.5 py-1.5 text-sm font-semibold text-[#0772B8] hover:text-[#B45309]"
                       >
                         View all services
                         <ArrowRight className="h-4 w-4" />
@@ -222,35 +222,35 @@ export function Header() {
               <Link
                 href="/pricing/"
                 onClick={closeAll}
-                className="px-3 py-2 rounded-lg text-sm font-medium text-[#334155] hover:text-[#0F2544] hover:bg-[#F8FAFC] transition-all"
+                className="px-3 py-2 rounded-lg text-sm font-medium text-[#334155] hover:text-[#0772B8] hover:bg-[#F8FAFC] transition-all"
               >
                 Pricing
               </Link>
               <Link
                 href="/about/"
                 onClick={closeAll}
-                className="px-3 py-2 rounded-lg text-sm font-medium text-[#334155] hover:text-[#0F2544] hover:bg-[#F8FAFC] transition-all"
+                className="px-3 py-2 rounded-lg text-sm font-medium text-[#334155] hover:text-[#0772B8] hover:bg-[#F8FAFC] transition-all"
               >
                 About
               </Link>
               <Link
                 href="/careers/"
                 onClick={closeAll}
-                className="px-3 py-2 rounded-lg text-sm font-medium text-[#334155] hover:text-[#0F2544] hover:bg-[#F8FAFC] transition-all"
+                className="px-3 py-2 rounded-lg text-sm font-medium text-[#334155] hover:text-[#0772B8] hover:bg-[#F8FAFC] transition-all"
               >
                 Driver Jobs
               </Link>
               <Link
                 href="/careers/hire/"
                 onClick={closeAll}
-                className="px-3 py-2 rounded-lg text-sm font-medium text-[#334155] hover:text-[#0F2544] hover:bg-[#F8FAFC] transition-all"
+                className="px-3 py-2 rounded-lg text-sm font-medium text-[#334155] hover:text-[#0772B8] hover:bg-[#F8FAFC] transition-all"
               >
                 Hire Drivers
               </Link>
               <Link
                 href="/contact/"
                 onClick={closeAll}
-                className="px-3 py-2 rounded-lg text-sm font-medium text-[#334155] hover:text-[#0F2544] hover:bg-[#F8FAFC] transition-all"
+                className="px-3 py-2 rounded-lg text-sm font-medium text-[#334155] hover:text-[#0772B8] hover:bg-[#F8FAFC] transition-all"
               >
                 Contact
               </Link>
@@ -268,7 +268,7 @@ export function Header() {
               </Link>
               <a
                 href={SITE.phoneHref}
-                className="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-lg text-sm font-medium text-[#334155] hover:text-[#0F2544] hover:bg-[#F8FAFC] transition-colors"
+                className="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-lg text-sm font-medium text-[#334155] hover:text-[#0772B8] hover:bg-[#F8FAFC] transition-colors"
               >
                 <Phone className="h-4 w-4" />
                 Call
@@ -310,7 +310,7 @@ export function Header() {
                     <Link
                       href="/dispatch/"
                       onClick={closeAll}
-                      className="text-xs font-semibold text-[#EA580C] hover:underline"
+                      className="text-xs font-semibold text-[#B45309] hover:underline"
                     >
                       All Equipment &amp; States →
                     </Link>
@@ -324,10 +324,10 @@ export function Header() {
                         className="group rounded-xl p-2.5 border border-transparent hover:border-[#E2E8F0] hover:bg-[#F8FAFC] transition-all"
                       >
                         <div className="flex items-center justify-between">
-                          <span className="text-sm font-semibold text-[#0F172A] group-hover:text-[#0F2544]">
+                          <span className="text-sm font-semibold text-[#0F172A] group-hover:text-[#0772B8]">
                             {eq.shortName}
                           </span>
-                          <span className="text-[11px] font-semibold text-[#EA580C] bg-orange-50 px-2 py-0.5 rounded-full">
+                          <span className="text-[11px] font-semibold text-[#B45309] bg-[#FFF8EB] px-2 py-0.5 rounded-full">
                             {eq.rate}
                           </span>
                         </div>
@@ -360,7 +360,7 @@ export function Header() {
                   <Link
                     href="/dispatch/#states"
                     onClick={closeAll}
-                    className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-[#0F2544] hover:text-[#EA580C]"
+                    className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-[#0772B8] hover:text-[#B45309]"
                   >
                     View All 50 States
                     <ArrowRight className="h-4 w-4" />
@@ -395,7 +395,7 @@ export function Header() {
                         key={item.href}
                         href={item.href}
                         onClick={closeAll}
-                        className="text-sm text-[#334155] hover:text-[#0F2544] hover:bg-[#F8FAFC] rounded-lg px-2.5 py-1.5 font-medium"
+                        className="text-sm text-[#334155] hover:text-[#0772B8] hover:bg-[#F8FAFC] rounded-lg px-2.5 py-1.5 font-medium"
                       >
                         {item.label}
                       </Link>
@@ -404,7 +404,7 @@ export function Header() {
                 </div>
                 <div className="col-span-4 border-l border-[#E2E8F0] pl-5">
                   <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3 flex items-center gap-1.5">
-                    <BookOpen className="h-4 w-4 text-[#0F2544]" />
+                    <BookOpen className="h-4 w-4 text-[#0772B8]" />
                     Guides &amp; Glossary
                   </h3>
                   <div className="space-y-1.5">
@@ -433,14 +433,14 @@ export function Header() {
                     <Link
                       href="/resources/glossary/"
                       onClick={closeAll}
-                      className="text-xs font-semibold text-[#0F2544] hover:underline"
+                      className="text-xs font-semibold text-[#0772B8] hover:underline"
                     >
                       Glossary →
                     </Link>
                     <Link
                       href="/resources/"
                       onClick={closeAll}
-                      className="text-xs font-semibold text-[#0F2544] hover:underline"
+                      className="text-xs font-semibold text-[#0772B8] hover:underline"
                     >
                       Resource Center →
                     </Link>
@@ -448,7 +448,7 @@ export function Header() {
                 </div>
                 <div className="col-span-4 border-l border-[#E2E8F0] pl-5">
                   <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3 flex items-center gap-1.5">
-                    <Wrench className="h-4 w-4 text-[#EA580C]" />
+                    <Wrench className="h-4 w-4 text-[#D97706]" />
                     Free Trucking Tools
                   </h3>
                   <div className="space-y-1.5">
@@ -471,7 +471,7 @@ export function Header() {
                   <Link
                     href="/tools/"
                     onClick={closeAll}
-                    className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-[#EA580C] hover:text-[#C2410C]"
+                    className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-[#B45309] hover:text-[#92400E]"
                   >
                     All Free Tools
                     <ArrowRight className="h-4 w-4" />
@@ -495,7 +495,7 @@ export function Header() {
                   className="w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-semibold text-[#0F172A] hover:bg-[#F8FAFC]"
                 >
                   <span className="flex items-center gap-2">
-                    <Truck className="h-4 w-4 text-[#0F2544]" />
+                    <Truck className="h-4 w-4 text-[#0772B8]" />
                     Dispatch Equipment
                   </span>
                   <ChevronDown
@@ -511,7 +511,7 @@ export function Header() {
                         key={eq.slug}
                         href={`/dispatch/${eq.slug}/`}
                         onClick={closeAll}
-                        className="text-xs font-medium text-[#334155] hover:text-[#0F2544] py-1.5 px-2 rounded bg-[#F8FAFC]"
+                        className="text-xs font-medium text-[#334155] hover:text-[#0772B8] py-1.5 px-2 rounded bg-[#F8FAFC]"
                       >
                         {eq.shortName}
                       </Link>
@@ -544,7 +544,7 @@ export function Header() {
                         key={svc.id}
                         href={svc.href}
                         onClick={closeAll}
-                        className="block text-sm text-[#334155] hover:text-[#0F2544] py-1.5"
+                        className="block text-sm text-[#334155] hover:text-[#0772B8] py-1.5"
                       >
                         {svc.title} ({svc.price})
                       </Link>
@@ -604,7 +604,7 @@ export function Header() {
                 <Link href="/careers/hire/" onClick={closeAll} className="px-3 py-2 rounded-lg text-sm font-medium text-[#334155] bg-[#F8FAFC]">
                   Hire Drivers
                 </Link>
-                <Link href="/website-design/" onClick={closeAll} className="px-3 py-2 rounded-lg text-sm font-medium text-[#0F2544] bg-[#F0F5FA] inline-flex items-center gap-1">
+                <Link href="/website-design/" onClick={closeAll} className="px-3 py-2 rounded-lg text-sm font-medium text-[#0772B8] bg-[#EBF5FC] inline-flex items-center gap-1">
                   <Globe className="h-3.5 w-3.5" />
                   Websites
                 </Link>
@@ -630,14 +630,14 @@ export function Header() {
       <div className="md:hidden fixed bottom-0 inset-x-0 z-40 grid grid-cols-2 shadow-[0_-4px_20px_rgba(15,23,42,0.14)] border-t border-[#E2E8F0]">
         <a
           href={SITE.phoneHref}
-          className="flex items-center justify-center gap-2 bg-white text-[#0F2544] font-bold py-3.5 text-sm"
+          className="flex items-center justify-center gap-2 bg-white text-[#06386B] font-bold py-3.5 text-sm"
         >
-          <Phone className="h-4 w-4 text-[#EA580C]" />
+          <Phone className="h-4 w-4 text-[#0772B8]" />
           Call
         </a>
         <Link
           href="/get-started/"
-          className="flex items-center justify-center bg-[#EA580C] hover:bg-[#C2410C] text-white font-bold py-3.5 text-sm transition-colors"
+          className="flex items-center justify-center bg-[#FEA500] hover:bg-[#E08E00] text-[#0F172A] font-bold py-3.5 text-sm transition-colors"
         >
           Get Started Free
         </Link>

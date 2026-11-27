@@ -26,7 +26,7 @@ export default async function LookupPage({
     <>
       <section className="gradient-dark text-white py-14">
         <div className="container-wide max-w-4xl">
-          <p className="text-[#FB923C] font-semibold text-sm mb-2">
+          <p className="text-[#FEA500] font-semibold text-sm mb-2">
             Live Government APIs · FMCSA QCMobile &amp; NHTSA vPIC
           </p>
           <h1 className="text-3xl sm:text-5xl font-extrabold">

@@ -42,22 +42,22 @@ export default function HomePage() {
       {/* 1. HERO SECTION */}
       <section className="relative overflow-hidden gradient-dark text-white">
         <div
-          className="absolute inset-0 opacity-25 pointer-events-none"
+          className="absolute inset-0 opacity-30 pointer-events-none"
           style={{
             backgroundImage:
-              "radial-gradient(circle at 20% 50%, rgba(22, 53, 97, 0.7) 0%, transparent 52%), radial-gradient(circle at 82% 45%, rgba(234, 88, 12, 0.25) 0%, transparent 50%)",
+              "radial-gradient(circle at 20% 50%, rgba(7, 114, 184, 0.55) 0%, transparent 52%), radial-gradient(circle at 82% 45%, rgba(254, 165, 0, 0.22) 0%, transparent 50%)",
           }}
         />
         <div className="relative container-wide py-14 lg:py-24">
           <div className="grid lg:grid-cols-2 gap-10 lg:gap-12 items-start">
             {/* Left Column */}
             <div className="text-white pt-2">
-              <p className="text-[#FB923C] font-semibold text-sm sm:text-base mb-4">
+              <p className="text-[#FEA500] font-semibold text-sm sm:text-base mb-4">
                 {SITE.tagline}
               </p>
               <h1 className="text-4xl md:text-5xl lg:text-[3.35rem] font-extrabold leading-[1.1] tracking-tight text-white">
                 Flat-Rate Truck Dispatch — Keep Rolling,{" "}
-                <span className="text-[#FB923C]">
+                <span className="text-[#FEA500]">
                   Skip the Load Board Grind
                 </span>
               </h1>
@@ -73,7 +73,7 @@ export default function HomePage() {
               <div className="mt-5">
                 <a
                   href="#trucking-directory"
-                  className="inline-flex items-center gap-1.5 text-sm font-medium text-white underline underline-offset-4 hover:text-[#FB923C] transition-colors"
+                  className="inline-flex items-center gap-1.5 text-sm font-medium text-white underline underline-offset-4 hover:text-[#FEA500] transition-colors"
                 >
                   Run a live FMCSA carrier or VIN lookup
                   <ArrowRight className="h-4 w-4" />
@@ -111,7 +111,7 @@ export default function HomePage() {
                     href="https://www.dat.com/trendlines"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 font-semibold text-[#FB923C] underline underline-offset-2 hover:text-white"
+                    className="inline-flex items-center gap-1 font-semibold text-[#FEA500] underline underline-offset-2 hover:text-white"
                   >
                     DAT Freight &amp; Analytics Monthly Trendlines
                     <ExternalLink className="h-3 w-3" />
@@ -145,7 +145,7 @@ export default function HomePage() {
                   <CheckCircle2 className="h-3.5 w-3.5" />
                   Zero Forced Dispatch
                 </span>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-400/40 bg-orange-500/15 px-3 py-1.5 text-orange-200">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#FEA500]/45 bg-[#FEA500]/15 px-3 py-1.5 text-[#FDE68A]">
                   <CheckCircle2 className="h-3.5 w-3.5" />
                   0% Commission
                 </span>
@@ -210,7 +210,7 @@ export default function HomePage() {
 
                 <div className="grid grid-cols-2 gap-3 mt-5">
                   <div className="rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] p-3.5 text-center">
-                    <div className="text-2xl font-extrabold text-[#0F2544]">
+                    <div className="text-2xl font-extrabold text-[#0772B8]">
                       $250
                       <span className="text-xs font-semibold text-[#64748B]">
                         /wk
@@ -221,7 +221,7 @@ export default function HomePage() {
                     </div>
                   </div>
                   <div className="rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] p-3.5 text-center">
-                    <div className="text-2xl font-extrabold text-[#EA580C]">
+                    <div className="text-2xl font-extrabold text-[#B45309]">
                       $350
                       <span className="text-xs font-semibold text-[#64748B]">
                         /wk
@@ -239,7 +239,7 @@ export default function HomePage() {
                 </p>
 
                 <div className="mt-4 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1] p-3.5 text-xs text-[#334155] leading-relaxed">
-                  <span className="font-bold text-[#0F2544]">
+                  <span className="font-bold text-[#0772B8]">
                     Straight talk:
                   </span>{" "}
                   No dispatcher can override soft freight markets. If you
@@ -286,7 +286,7 @@ export default function HomePage() {
                     <li key={link.href}>
                       <Link
                         href={link.href}
-                        className="block py-2.5 text-sm font-medium text-[#0F2544] hover:text-[#EA580C] hover:underline underline-offset-2 transition-colors"
+                        className="block py-2.5 text-sm font-medium text-[#0772B8] hover:text-[#B45309] hover:underline underline-offset-2 transition-colors"
                       >
                         {link.label}
                       </Link>
@@ -321,10 +321,10 @@ export default function HomePage() {
               >
                 <div>
                   <div className="flex items-center gap-3">
-                    <div className="h-11 w-11 rounded-xl bg-[#F0F5FA] text-[#0F2544] flex items-center justify-center flex-shrink-0 group-hover:bg-[#0F2544] group-hover:text-white transition-colors">
+                    <div className="h-11 w-11 rounded-xl bg-[#EBF5FC] text-[#0772B8] flex items-center justify-center flex-shrink-0 group-hover:bg-[#0772B8] group-hover:text-white transition-colors">
                       <EquipmentIcon name={eq.iconName} className="h-5 w-5" />
                     </div>
-                    <h3 className="text-base font-bold text-[#0F172A] group-hover:text-[#0F2544] transition-colors">
+                    <h3 className="text-base font-bold text-[#0F172A] group-hover:text-[#0772B8] transition-colors">
                       {eq.shortName}
                     </h3>
                   </div>
@@ -334,10 +334,10 @@ export default function HomePage() {
                 </div>
 
                 <div className="mt-5 pt-3 border-t border-[#F1F5F9] flex items-center justify-between">
-                  <span className="inline-flex items-center rounded-full bg-orange-50 border border-orange-200 px-2.5 py-0.5 text-xs font-bold text-[#EA580C]">
+                  <span className="inline-flex items-center rounded-full bg-[#FFF8EB] border border-[#FCD385] px-2.5 py-0.5 text-xs font-bold text-[#B45309]">
                     {eq.rate}
                   </span>
-                  <ArrowRight className="h-4 w-4 text-slate-400 group-hover:text-[#EA580C] group-hover:translate-x-0.5 transition-all" />
+                  <ArrowRight className="h-4 w-4 text-slate-400 group-hover:text-[#0772B8] group-hover:translate-x-0.5 transition-all" />
                 </div>
               </Link>
             ))}
@@ -388,7 +388,7 @@ export default function HomePage() {
                 <p className="mt-2 text-sm text-[#475569] leading-relaxed">
                   {step.description}
                 </p>
-                <span className="inline-block mt-4 text-xs font-semibold text-[#0F2544] bg-[#F8FAFC] border border-[#E2E8F0] px-2.5 py-1 rounded-full">
+                <span className="inline-block mt-4 text-xs font-semibold text-[#0772B8] bg-[#EBF5FC] border border-[#D4EBFA] px-2.5 py-1 rounded-full">
                   {step.timing}
                 </span>
               </div>
@@ -417,7 +417,7 @@ export default function HomePage() {
                   <th className="py-4 px-5 text-sm font-bold text-[#334155]">
                     Feature
                   </th>
-                  <th className="py-4 px-5 text-sm font-extrabold text-[#0F2544] bg-[#F0F5FA]">
+                  <th className="py-4 px-5 text-sm font-extrabold text-[#06386B] bg-[#EBF5FC]">
                     {SITE.name}
                   </th>
                   <th className="py-4 px-5 text-sm font-bold text-[#475569]">
@@ -431,7 +431,7 @@ export default function HomePage() {
                     <td className="py-4 px-5 font-semibold text-[#0F172A]">
                       {row.feature}
                     </td>
-                    <td className="py-4 px-5 bg-[#F0F5FA]/70 font-semibold text-[#0F2544]">
+                    <td className="py-4 px-5 bg-[#EBF5FC]/70 font-semibold text-[#06386B]">
                       <span className="inline-flex items-center gap-2">
                         <CheckCircle2 className="h-4 w-4 text-[#059669] flex-shrink-0" />
                         {row.odispatch}
@@ -459,9 +459,9 @@ export default function HomePage() {
             </Link>
             <a
               href={SITE.phoneHref}
-              className="btn bg-white border border-[#CBD5E1] text-[#0F2544] hover:bg-[#F8FAFC] px-7 py-3 text-sm sm:text-base font-bold"
+              className="btn bg-white border border-[#CBD5E1] text-[#0772B8] hover:bg-[#F8FAFC] px-7 py-3 text-sm sm:text-base font-bold"
             >
-              <Phone className="h-4 w-4 text-[#EA580C]" />
+              <Phone className="h-4 w-4 text-[#D97706]" />
               {SITE.phoneDisplay}
             </a>
           </div>
@@ -489,17 +489,17 @@ export default function HomePage() {
                 className="card card-hover p-6 flex flex-col justify-between group bg-white"
               >
                 <div>
-                  <div className="h-11 w-11 rounded-xl bg-[#F0F5FA] text-[#0F2544] flex items-center justify-center mb-4 group-hover:bg-[#0F2544] group-hover:text-white transition-colors">
+                  <div className="h-11 w-11 rounded-xl bg-[#EBF5FC] text-[#0772B8] flex items-center justify-center mb-4 group-hover:bg-[#0772B8] group-hover:text-white transition-colors">
                     <EquipmentIcon name={svc.iconName} className="h-5 w-5" />
                   </div>
-                  <h3 className="text-base font-bold text-[#0F172A] group-hover:text-[#0F2544] transition-colors">
+                  <h3 className="text-base font-bold text-[#0F172A] group-hover:text-[#0772B8] transition-colors">
                     {svc.title}
                   </h3>
                   <p className="mt-2 text-xs sm:text-sm text-[#475569] leading-relaxed">
                     {svc.description}
                   </p>
                 </div>
-                <div className="mt-4 pt-3 border-t border-[#F1F5F9] text-sm font-bold text-[#EA580C]">
+                <div className="mt-4 pt-3 border-t border-[#F1F5F9] text-sm font-bold text-[#B45309]">
                   {svc.price}
                 </div>
               </Link>
@@ -576,9 +576,9 @@ export default function HomePage() {
               <Link
                 key={st.slug}
                 href={`/dispatch/dry-van-freight/${st.slug}/`}
-                className="flex items-center gap-2.5 rounded-xl bg-white border border-[#E2E8F0] px-4 py-3 text-sm font-medium text-[#0F172A] hover:border-[#0F2544] hover:text-[#0F2544] hover:shadow-sm transition-all"
+                className="flex items-center gap-2.5 rounded-xl bg-white border border-[#E2E8F0] px-4 py-3 text-sm font-medium text-[#0F172A] hover:border-[#0772B8] hover:text-[#0772B8] hover:shadow-sm transition-all"
               >
-                <MapPin className="h-4 w-4 text-[#EA580C] flex-shrink-0" />
+                <MapPin className="h-4 w-4 text-[#D97706] flex-shrink-0" />
                 <span>{st.name}</span>
               </Link>
             ))}
@@ -587,7 +587,7 @@ export default function HomePage() {
           <div className="mt-8 text-center">
             <Link
               href="/dispatch/#states"
-              className="btn-outline border-[#0F2544] text-[#0F2544] hover:bg-[#0F2544] hover:text-white px-7 py-3 text-sm sm:text-base"
+              className="btn-outline border-[#0772B8] text-[#0772B8] hover:bg-[#0772B8] hover:text-white px-7 py-3 text-sm sm:text-base"
             >
               View All 50 States
               <ArrowRight className="h-4 w-4" />
@@ -608,7 +608,7 @@ export default function HomePage() {
               have questions?{" "}
               <Link
                 href="/contact/"
-                className="text-[#EA580C] font-semibold hover:underline"
+                className="text-[#0772B8] font-semibold hover:text-[#B45309] hover:underline"
               >
                 Reach our team
               </Link>
@@ -634,9 +634,9 @@ export default function HomePage() {
               <Link
                 key={res.title}
                 href={res.href}
-                className="rounded-xl bg-white border border-[#E2E8F0] px-5 py-4 text-center hover:border-[#0F2544] hover:shadow-md transition-all group"
+                className="rounded-xl bg-white border border-[#E2E8F0] px-5 py-4 text-center hover:border-[#0772B8] hover:shadow-md transition-all group"
               >
-                <div className="inline-flex items-center justify-center text-[#0F2544] group-hover:text-[#EA580C] mb-1.5 transition-colors">
+                <div className="inline-flex items-center justify-center text-[#0772B8] group-hover:text-[#D97706] mb-1.5 transition-colors">
                   {res.iconName === "search" && <Search className="h-4 w-4" />}
                   {res.iconName === "globe" && <Globe className="h-4 w-4" />}
                   {res.iconName === "book" && <BookOpen className="h-4 w-4" />}
@@ -646,7 +646,7 @@ export default function HomePage() {
                     <Calculator className="h-4 w-4" />
                   )}
                 </div>
-                <div className="text-sm font-bold text-[#0F172A] group-hover:text-[#0F2544] transition-colors">
+                <div className="text-sm font-bold text-[#0F172A] group-hover:text-[#0772B8] transition-colors">
                   {res.title}
                 </div>
                 <div className="text-xs text-[#64748B] mt-0.5">

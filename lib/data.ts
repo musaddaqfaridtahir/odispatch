@@ -497,8 +497,8 @@ export const PROCESS_STEPS: ProcessStep[] = [
     description:
       "Share your truck specs, home-time schedule, preferred freight lanes, and target rate per mile.",
     timing: "15-minute intro",
-    iconBgClass: "bg-[#0F2544]/10",
-    iconTextClass: "text-[#0F2544]",
+    iconBgClass: "bg-[#EBF5FC]",
+    iconTextClass: "text-[#0772B8]",
     iconName: "phone",
   },
   {
@@ -507,8 +507,8 @@ export const PROCESS_STEPS: ProcessStep[] = [
     description:
       "Send your MC authority, COI, and W-9 so we can build your carrier packet and vet broker setups.",
     timing: "24–48 hours",
-    iconBgClass: "bg-[#EA580C]/10",
-    iconTextClass: "text-[#EA580C]",
+    iconBgClass: "bg-[#FFF8EB]",
+    iconTextClass: "text-[#B45309]",
     iconName: "file",
   },
   {
@@ -749,9 +749,9 @@ export const AUDIENCE_CARDS = [
     cta: "Start Dispatching →",
     href: "/get-started/",
     bgClass: "bg-[#F8FAFC] border-[#E2E8F0]",
-    eyebrowClass: "text-[#0F2544]",
-    iconBgClass: "bg-[#0F2544] text-white shadow-xs",
-    ctaClass: "text-[#EA580C] hover:text-[#C2410C]",
+    eyebrowClass: "text-[#0772B8]",
+    iconBgClass: "bg-[#0772B8] text-white shadow-xs",
+    ctaClass: "text-[#B45309] hover:text-[#92400E]",
     iconName: "truck" as const,
   },
   {
@@ -762,9 +762,9 @@ export const AUDIENCE_CARDS = [
     cta: "Find Driving Jobs →",
     href: "/careers/",
     bgClass: "bg-[#F8FAFC] border-[#E2E8F0]",
-    eyebrowClass: "text-[#0F2544]",
-    iconBgClass: "bg-[#163561] text-white shadow-xs",
-    ctaClass: "text-[#EA580C] hover:text-[#C2410C]",
+    eyebrowClass: "text-[#0772B8]",
+    iconBgClass: "bg-[#06386B] text-white shadow-xs",
+    ctaClass: "text-[#B45309] hover:text-[#92400E]",
     iconName: "briefcase" as const,
   },
   {
@@ -788,9 +788,9 @@ export const AUDIENCE_CARDS = [
     cta: "Request Website Setup →",
     href: "/website-design/",
     bgClass: "bg-[#F8FAFC] border-[#E2E8F0]",
-    eyebrowClass: "text-[#EA580C]",
-    iconBgClass: "bg-[#EA580C] text-white shadow-xs",
-    ctaClass: "text-[#EA580C] hover:text-[#C2410C]",
+    eyebrowClass: "text-[#B45309]",
+    iconBgClass: "bg-[#FEA500] text-[#0F172A] shadow-xs",
+    ctaClass: "text-[#B45309] hover:text-[#92400E]",
     iconName: "globe" as const,
   },
 ];

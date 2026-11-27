@@ -72,7 +72,7 @@ export default function ServicesPage() {
             >
               <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-[#F1F5F9]">
                 <div className="flex items-start gap-4">
-                  <div className="h-12 w-12 rounded-xl bg-[#F0F5FA] text-[#0F2544] flex items-center justify-center flex-shrink-0">
+                  <div className="h-12 w-12 rounded-xl bg-[#EBF5FC] text-[#0772B8] flex items-center justify-center flex-shrink-0">
                     <EquipmentIcon name={svc.iconName} className="h-6 w-6" />
                   </div>
                   <div>
@@ -85,7 +85,7 @@ export default function ServicesPage() {
                   </div>
                 </div>
                 <div className="flex items-center gap-4">
-                  <span className="text-2xl font-extrabold text-[#EA580C]">
+                  <span className="text-2xl font-extrabold text-[#B45309]">
                     {svc.price}
                   </span>
                   <Link
@@ -105,7 +105,7 @@ export default function ServicesPage() {
                   <ul className="space-y-2 text-sm text-[#334155]">
                     {svc.scope.map((item) => (
                       <li key={item} className="flex items-start gap-2">
-                        <CheckCircle2 className="h-4 w-4 text-[#0F2544] flex-shrink-0 mt-0.5" />
+                        <CheckCircle2 className="h-4 w-4 text-[#0772B8] flex-shrink-0 mt-0.5" />
                         {item}
                       </li>
                     ))}
@@ -143,7 +143,7 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className="section-padding bg-[#F0F5FA]">
+      <section className="section-padding bg-[#EBF5FC]">
         <div className="container-wide">
           <div className="text-center max-w-2xl mx-auto mb-10">
             <h2 className="text-3xl font-bold text-[#0F172A]">
@@ -156,7 +156,7 @@ export default function ServicesPage() {
           </div>
           <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
             <div className="bg-white rounded-2xl p-7 border border-[#E2E8F0] shadow-sm">
-              <Users className="h-7 w-7 text-[#0F2544] mb-3" />
+              <Users className="h-7 w-7 text-[#0772B8] mb-3" />
               <h3 className="text-xl font-bold text-[#0F172A]">
                 Hire a Driver — From $500 per placement
               </h3>
@@ -167,7 +167,7 @@ export default function ServicesPage() {
               </p>
               <Link
                 href="/careers/hire/"
-                className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-[#EA580C] hover:underline"
+                className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-[#B45309] hover:underline"
               >
                 Discuss Driver Placement <ArrowRight className="h-4 w-4" />
               </Link>

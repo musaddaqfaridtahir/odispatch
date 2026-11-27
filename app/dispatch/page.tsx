@@ -17,7 +17,7 @@ export default function DispatchIndexPage() {
     <>
       <section className="gradient-dark text-white py-16">
         <div className="container-wide max-w-4xl">
-          <p className="text-[#FB923C] font-semibold text-sm mb-2">
+          <p className="text-[#FEA500] font-semibold text-sm mb-2">
             Nationwide 50-State Flat-Rate Dispatch
           </p>
           <h1 className="text-3xl sm:text-5xl font-extrabold">
@@ -60,10 +60,10 @@ export default function DispatchIndexPage() {
               >
                 <div>
                   <div className="flex items-center gap-3">
-                    <div className="h-11 w-11 rounded-xl bg-[#F0F5FA] text-[#0F2544] flex items-center justify-center flex-shrink-0 group-hover:bg-[#0F2544] group-hover:text-white transition-colors">
+                    <div className="h-11 w-11 rounded-xl bg-[#EBF5FC] text-[#0772B8] flex items-center justify-center flex-shrink-0 group-hover:bg-[#0772B8] group-hover:text-white transition-colors">
                       <EquipmentIcon name={eq.iconName} className="h-5 w-5" />
                     </div>
-                    <h3 className="text-base font-bold text-[#0F172A] group-hover:text-[#0F2544]">
+                    <h3 className="text-base font-bold text-[#0F172A] group-hover:text-[#0772B8]">
                       {eq.shortName}
                     </h3>
                   </div>
@@ -73,10 +73,10 @@ export default function DispatchIndexPage() {
                 </div>
 
                 <div className="mt-5 pt-3 border-t border-[#F1F5F9] flex items-center justify-between">
-                  <span className="inline-flex items-center rounded-full bg-orange-50 border border-orange-200 px-2.5 py-0.5 text-xs font-bold text-[#EA580C]">
+                  <span className="inline-flex items-center rounded-full bg-[#FFF8EB] border border-[#FCD385] px-2.5 py-0.5 text-xs font-bold text-[#B45309]">
                     {eq.rate}
                   </span>
-                  <ArrowRight className="h-4 w-4 text-slate-400 group-hover:text-[#EA580C] group-hover:translate-x-0.5 transition-all" />
+                  <ArrowRight className="h-4 w-4 text-slate-400 group-hover:text-[#0772B8] group-hover:translate-x-0.5 transition-all" />
                 </div>
               </Link>
             ))}
@@ -100,10 +100,10 @@ export default function DispatchIndexPage() {
               <Link
                 key={st.slug}
                 href={`/dispatch/dry-van-freight/${st.slug}/`}
-                className="flex items-center justify-between rounded-xl border border-[#E2E8F0] px-3.5 py-3 text-sm font-medium text-[#0F172A] hover:border-[#0F2544] hover:text-[#0F2544] hover:bg-[#F8FAFC] transition-all"
+                className="flex items-center justify-between rounded-xl border border-[#E2E8F0] px-3.5 py-3 text-sm font-medium text-[#0F172A] hover:border-[#0772B8] hover:text-[#0772B8] hover:bg-[#F8FAFC] transition-all"
               >
                 <span className="flex items-center gap-2">
-                  <MapPin className="h-4 w-4 text-[#EA580C] flex-shrink-0" />
+                  <MapPin className="h-4 w-4 text-[#D97706] flex-shrink-0" />
                   {st.name}
                 </span>
                 <span className="text-xs text-[#64748B]">{st.abbr}</span>

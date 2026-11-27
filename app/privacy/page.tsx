@@ -49,14 +49,14 @@ export default function PrivacyPage() {
             Questions regarding privacy or data deletion may be sent to{" "}
             <a
               href={`mailto:${SITE.email}`}
-              className="text-[#EA580C] font-semibold underline"
+              className="text-[#0772B8] font-semibold underline"
             >
               {SITE.email}
             </a>{" "}
             or by calling{" "}
             <a
               href={SITE.phoneHref}
-              className="text-[#EA580C] font-semibold underline"
+              className="text-[#0772B8] font-semibold underline"
             >
               {SITE.phoneDisplay}
             </a>

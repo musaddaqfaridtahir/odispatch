@@ -54,7 +54,7 @@ export function VinDecoderClient({ initialVin = "" }: { initialVin?: string }) {
               setVin(sample);
               setSubmittedVin(sample);
             }}
-            className="rounded-lg bg-white border border-[#E2E8F0] hover:border-[#0F2544] hover:text-[#0F2544] px-2.5 py-1 font-mono transition-colors"
+            className="rounded-lg bg-white border border-[#E2E8F0] hover:border-[#0772B8] hover:text-[#0772B8] px-2.5 py-1 font-mono transition-colors"
           >
             {sample}
           </button>

@@ -14,7 +14,7 @@ export default function AboutPage() {
     <>
       <section className="gradient-dark text-white py-16 md:py-22">
         <div className="container-wide max-w-4xl">
-          <p className="text-[#FB923C] font-semibold text-sm mb-3">
+          <p className="text-[#FEA500] font-semibold text-sm mb-3">
             About {SITE.name} ({SITE.domain})
           </p>
           <h1 className="text-3xl sm:text-5xl font-extrabold leading-tight">
@@ -41,7 +41,7 @@ export default function AboutPage() {
                 key={stat.label}
                 className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-6 text-center"
               >
-                <div className="text-3xl sm:text-4xl font-extrabold text-[#0F2544]">
+                <div className="text-3xl sm:text-4xl font-extrabold text-[#0772B8]">
                   {stat.value}
                 </div>
                 <div className="text-xs font-semibold uppercase tracking-wider text-[#64748B] mt-1.5">
@@ -92,7 +92,7 @@ export default function AboutPage() {
                 },
               ].map((p) => (
                 <div key={p.title} className="flex items-start gap-3">
-                  <p.icon className="h-5 w-5 text-[#EA580C] flex-shrink-0 mt-0.5" />
+                  <p.icon className="h-5 w-5 text-[#D97706] flex-shrink-0 mt-0.5" />
                   <div>
                     <div className="text-sm font-bold text-[#0F172A]">
                       {p.title}
@@ -111,7 +111,7 @@ export default function AboutPage() {
               Start 3-Day Free Trial <ArrowRight className="h-4 w-4" />
             </Link>
             <a href={SITE.phoneHref} className="btn-secondary text-sm">
-              <Phone className="h-4 w-4 text-[#0F2544]" />
+              <Phone className="h-4 w-4 text-[#0772B8]" />
               Call {SITE.phoneDisplay}
             </a>
           </div>

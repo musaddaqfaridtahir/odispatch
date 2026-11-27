@@ -35,7 +35,7 @@ export function LookupPageClient({
           aria-label="Lookup type"
           value={type}
           onChange={(e) => setType(e.target.value as LookupKind)}
-          className="rounded-xl border border-[#CBD5E1] bg-white px-4 py-3 text-sm font-medium text-[#0F172A] focus:border-[#0F2544] focus:outline-none sm:w-52"
+          className="rounded-xl border border-[#CBD5E1] bg-white px-4 py-3 text-sm font-medium text-[#0F172A] focus:border-[#0772B8] focus:outline-none sm:w-52"
         >
           <option value="usdot">USDOT number</option>
           <option value="mc">MC / docket number</option>

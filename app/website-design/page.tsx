@@ -67,7 +67,7 @@ export default function WebsiteDesignPage() {
                   key={f.title}
                   className="rounded-xl border border-[#E2E8F0] p-4 bg-[#F8FAFC]"
                 >
-                  <f.icon className="h-5 w-5 text-[#0F2544] mb-2" />
+                  <f.icon className="h-5 w-5 text-[#0772B8] mb-2" />
                   <div className="font-bold text-sm text-[#0F172A]">
                     {f.title}
                   </div>
@@ -90,7 +90,7 @@ export default function WebsiteDesignPage() {
             </div>
 
             <a href={SITE.phoneHref} className="btn-secondary text-sm">
-              <Phone className="h-4 w-4 text-[#0F2544]" />
+              <Phone className="h-4 w-4 text-[#0772B8]" />
               Questions? Call {SITE.phoneDisplay}
             </a>
           </div>

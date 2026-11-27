@@ -20,8 +20,8 @@ export function Footer() {
 
   return (
     <footer className="bg-[#0F172A] text-white pb-20 md:pb-0">
-      {/* Top Deep Freight Navy Pre-Footer Band */}
-      <div className="bg-[#0F2544] border-b border-white/10">
+      {/* Top Deep Logo Blue Pre-Footer Band */}
+      <div className="bg-[#06386B] border-b border-white/10">
         <div className="container-wide py-12">
           <div className="flex flex-col md:flex-row items-center justify-between gap-6">
             <div>
@@ -69,20 +69,20 @@ export function Footer() {
             <div className="space-y-2.5 pt-2 text-sm text-slate-200">
               <a
                 href={SITE.phoneHref}
-                className="flex items-center gap-2.5 hover:text-[#FB923C] transition-colors font-semibold"
+                className="flex items-center gap-2.5 hover:text-[#FEA500] transition-colors font-semibold"
               >
-                <Phone className="h-4 w-4 text-[#EA580C]" />
+                <Phone className="h-4 w-4 text-[#FEA500]" />
                 {SITE.phoneDisplay}
               </a>
               <a
                 href={`mailto:${SITE.email}`}
-                className="flex items-center gap-2.5 hover:text-[#FB923C] transition-colors"
+                className="flex items-center gap-2.5 hover:text-[#FEA500] transition-colors"
               >
-                <Mail className="h-4 w-4 text-[#EA580C]" />
+                <Mail className="h-4 w-4 text-[#FEA500]" />
                 {SITE.email}
               </a>
               <div className="flex items-center gap-2.5 text-slate-300">
-                <MapPin className="h-4 w-4 text-[#EA580C]" />
+                <MapPin className="h-4 w-4 text-[#FEA500]" />
                 {SITE.address}
               </div>
               <div className="flex items-center gap-2.5 text-slate-300">
@@ -126,7 +126,7 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/services/" className="text-[#FB923C] hover:underline">
+                <Link href="/services/" className="text-[#FEA500] hover:underline">
                   All Services
                 </Link>
               </li>
@@ -147,7 +147,7 @@ export function Footer() {
                 </li>
               ))}
               <li>
-                <Link href="/dispatch/" className="text-[#FB923C] hover:underline">
+                <Link href="/dispatch/" className="text-[#FEA500] hover:underline">
                   All 14 Equipment Types
                 </Link>
               </li>
@@ -199,7 +199,7 @@ export function Footer() {
             <h4 className="font-bold text-white mb-4 text-sm">Company</h4>
             <ul className="space-y-2.5 text-sm text-slate-300">
               <li>
-                <Link href="/get-started/" className="hover:text-white font-semibold text-[#FB923C]">
+                <Link href="/get-started/" className="hover:text-white font-semibold text-[#FEA500]">
                   Get Started
                 </Link>
               </li>
@@ -252,14 +252,14 @@ export function Footer() {
               <Link
                 key={st.slug}
                 href={`/dispatch/dry-van-freight/${st.slug}/`}
-                className="text-xs px-3 py-1.5 rounded-full bg-slate-800 text-slate-200 hover:bg-[#EA580C] hover:text-white transition-colors"
+                className="text-xs px-3 py-1.5 rounded-full bg-slate-800 text-slate-200 hover:bg-[#FEA500] hover:text-[#0F172A] font-medium transition-colors"
               >
                 {st.name}
               </Link>
             ))}
             <Link
               href="/dispatch/#states"
-              className="text-xs px-3 py-1.5 rounded-full bg-[#163561] text-slate-100 border border-slate-700 hover:bg-[#EA580C] hover:border-[#EA580C] hover:text-white transition-colors font-medium"
+              className="text-xs px-3 py-1.5 rounded-full bg-[#06386B] text-slate-100 border border-[#0772B8]/50 hover:bg-[#FEA500] hover:border-[#FEA500] hover:text-[#0F172A] transition-colors font-semibold"
             >
               All 50 States →
             </Link>
