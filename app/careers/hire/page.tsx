@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { CheckCircle2, Users, Phone } from "lucide-react";
-import { SITE } from "@/lib/site";
+import { getSiteCmsConfig } from "@/lib/cms-db";
 import { LeadCaptureForm } from "@/components/LeadCaptureForm";
 import { CtaBanner } from "@/components/CtaBanner";
 
@@ -10,7 +10,9 @@ export const metadata: Metadata = {
     "Fleet owners: hire pre-screened CDL-A drivers matched in 2–3 days. $500 solo placement, $750 team placement with replacement guarantee.",
 };
 
-export default function HireDriversPage() {
+export default async function HireDriversPage() {
+  const { brand } = await getSiteCmsConfig();
+
   return (
     <>
       <section className="gradient-dark text-white py-16">
@@ -76,9 +78,9 @@ export default function HireDriversPage() {
                 ))}
               </ul>
               <div className="pt-2">
-                <a href={SITE.phoneHref} className="btn-secondary text-sm">
+                <a href={brand.phoneHref} className="btn-secondary text-sm">
                   <Phone className="h-4 w-4 text-primary-600" />
-                  Speak With Recruiting: {SITE.phoneDisplay}
+                  Speak With Recruiting: {brand.phoneDisplay}
                 </a>
               </div>
             </div>

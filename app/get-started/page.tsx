@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Clock, CheckCircle2, Phone, Mail, Zap, FileCheck2 } from "lucide-react";
-import { SITE } from "@/lib/site";
-import { EQUIPMENT_LIST } from "@/lib/data";
+import { getSiteCmsConfig } from "@/lib/cms-db";
 import { LeadCaptureForm } from "@/components/LeadCaptureForm";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { CtaBanner } from "@/components/CtaBanner";
 
 export const metadata: Metadata = {
   title: "Get Started — Carrier Onboarding in 24–48 Hours",
-  description: `Start dispatching with ${SITE.name} in 24–48 hours. Submit your MC authority, COI, W9, and dispatch agreement. Flat $250/wk semi, $350/wk box & hotshot.`,
+  description:
+    "Start dispatching with odispatch in 24–48 hours. Submit your MC authority, COI, W9, and dispatch agreement. Flat $250/wk semi, $350/wk box & hotshot.",
 };
 
 const ONBOARDING_FAQS = [
@@ -67,7 +67,9 @@ const CHECKLIST = [
   },
 ];
 
-export default function GetStartedPage() {
+export default async function GetStartedPage() {
+  const { brand, equipment } = await getSiteCmsConfig();
+
   return (
     <>
       <section className="gradient-dark text-white py-16 md:py-22">
@@ -86,11 +88,11 @@ export default function GetStartedPage() {
           </p>
           <div className="mt-7 flex flex-wrap items-center justify-center gap-4">
             <a
-              href={SITE.phoneHref}
+              href={brand.phoneHref}
               className="btn-accent px-6 py-3.5 text-sm font-bold"
             >
               <Phone className="h-4 w-4" />
-              {SITE.phoneDisplay}
+              {brand.phoneDisplay}
             </a>
             <a
               href="#onboarding-form"
@@ -113,10 +115,10 @@ export default function GetStartedPage() {
             <p className="mt-3 text-sm sm:text-base text-[#334155] leading-relaxed">
               Call{" "}
               <a
-                href={SITE.phoneHref}
+                href={brand.phoneHref}
                 className="font-bold text-[#0772B8] underline"
               >
-                {SITE.phoneDisplay}
+                {brand.phoneDisplay}
               </a>{" "}
               or submit the onboarding form below, then share your MC authority
               letter, COI, W9, and signed dispatch authorization. Most active
@@ -270,18 +272,18 @@ export default function GetStartedPage() {
                 </p>
                 <div className="mt-4 space-y-3 text-sm">
                   <a
-                    href={SITE.phoneHref}
+                    href={brand.phoneHref}
                     className="flex items-center gap-3 p-3 rounded-xl bg-[#0772B8] text-white font-bold hover:bg-[#055A94] transition-colors"
                   >
                     <Phone className="h-4 w-4 text-[#FEA500]" />
-                    Call {SITE.phoneDisplay}
+                    Call {brand.phoneDisplay}
                   </a>
                   <a
-                    href={`mailto:${SITE.email}`}
+                    href={`mailto:${brand.email}`}
                     className="flex items-center gap-3 p-3 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-[#0F172A] font-semibold hover:bg-[#F1F5F9] transition-colors"
                   >
                     <Mail className="h-4 w-4 text-[#0772B8]" />
-                    Email Documents: {SITE.email}
+                    Email Documents: {brand.email}
                   </a>
                 </div>
               </div>
@@ -291,7 +293,7 @@ export default function GetStartedPage() {
                   Equipment We Dispatch
                 </h3>
                 <div className="divide-y divide-[#F1F5F9] text-sm">
-                  {EQUIPMENT_LIST.slice(0, 8).map((eq) => (
+                  {equipment.slice(0, 8).map((eq) => (
                     <div
                       key={eq.slug}
                       className="py-2 flex items-center justify-between"

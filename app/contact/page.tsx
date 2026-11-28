@@ -1,21 +1,24 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Phone, Mail, MapPin, Clock } from "lucide-react";
-import { SITE } from "@/lib/site";
+import { getSiteCmsConfig } from "@/lib/cms-db";
 import { LeadCaptureForm } from "@/components/LeadCaptureForm";
 
 export const metadata: Metadata = {
   title: "Contact Us",
-  description: `Contact ${SITE.name} (${SITE.domain}) 24/7 at ${SITE.phoneDisplay} or ${SITE.email} for flat-rate truck dispatch, authority setup, and fleet support.`,
+  description:
+    "Contact odispatch (odispatch.us) 24/7 for flat-rate truck dispatch, authority setup, and fleet support.",
 };
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const { brand } = await getSiteCmsConfig();
+
   return (
     <>
       <section className="gradient-dark text-white py-16">
         <div className="container-wide max-w-4xl">
           <h1 className="text-3xl sm:text-5xl font-extrabold">
-            Contact {SITE.name}
+            Contact {brand.name}
           </h1>
           <p className="mt-4 text-base sm:text-lg text-secondary-200 max-w-2xl">
             Have questions about flat-rate dispatch, onboarding documents,
@@ -44,7 +47,7 @@ export default function ContactPage() {
                 Direct Dispatch Contact
               </h3>
               <a
-                href={SITE.phoneHref}
+                href={brand.phoneHref}
                 className="flex items-center gap-3 p-3.5 rounded-xl bg-primary-50 text-primary-700 font-bold hover:bg-primary-100 transition-colors"
               >
                 <Phone className="h-5 w-5" />
@@ -52,12 +55,12 @@ export default function ContactPage() {
                   <div className="text-xs font-medium text-primary-600">
                     24/7 Dispatch Phone
                   </div>
-                  <div>{SITE.phoneDisplay}</div>
+                  <div>{brand.phoneDisplay}</div>
                 </div>
               </a>
 
               <a
-                href={`mailto:${SITE.email}`}
+                href={`mailto:${brand.email}`}
                 className="flex items-center gap-3 p-3.5 rounded-xl bg-secondary-50 text-secondary-900 font-semibold hover:bg-secondary-100 transition-colors"
               >
                 <Mail className="h-5 w-5 text-primary-600" />
@@ -65,7 +68,7 @@ export default function ContactPage() {
                   <div className="text-xs font-medium text-secondary-500">
                     Email &amp; Carrier Packets
                   </div>
-                  <div>{SITE.email}</div>
+                  <div>{brand.email}</div>
                 </div>
               </a>
 
@@ -75,7 +78,7 @@ export default function ContactPage() {
                   <div className="text-xs font-medium text-secondary-500">
                     Operations Hub
                   </div>
-                  <div className="font-semibold">{SITE.address}</div>
+                  <div className="font-semibold">{brand.address}</div>
                 </div>
               </div>
 

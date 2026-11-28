@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
-import { SITE } from "@/lib/site";
+import { getSiteCmsConfig } from "@/lib/cms-db";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: `Privacy Policy for ${SITE.name} (${SITE.domain}).`,
+  description: "Privacy Policy for odispatch (odispatch.us).",
 };
 
-export default function PrivacyPage() {
+export default async function PrivacyPage() {
+  const { brand } = await getSiteCmsConfig();
+
   return (
     <section className="section-padding bg-white">
       <div className="container-wide max-w-3xl space-y-6">
@@ -14,14 +16,14 @@ export default function PrivacyPage() {
           Privacy Policy
         </h1>
         <p className="text-sm text-[#64748B]">
-          Last updated: November 2026 · {SITE.name} ({SITE.domain})
+          Last updated: November 2026 · {brand.name} ({brand.domain})
         </p>
 
         <div className="space-y-4 text-sm sm:text-base text-[#334155] leading-relaxed">
           <p>
-            {SITE.name} (&ldquo;we&rdquo;, or &ldquo;our&rdquo;) respects the
+            {brand.name} (&ldquo;we&rdquo;, or &ldquo;our&rdquo;) respects the
             privacy of motor carriers, owner-operators, drivers, and visitors
-            using {SITE.domain}.
+            using {brand.domain}.
           </p>
           <h2 className="text-xl font-bold text-[#0F172A] pt-2">
             1. Information We Collect
@@ -48,17 +50,17 @@ export default function PrivacyPage() {
           <p>
             Questions regarding privacy or data deletion may be sent to{" "}
             <a
-              href={`mailto:${SITE.email}`}
+              href={`mailto:${brand.email}`}
               className="text-[#0772B8] font-semibold underline"
             >
-              {SITE.email}
+              {brand.email}
             </a>{" "}
             or by calling{" "}
             <a
-              href={SITE.phoneHref}
+              href={brand.phoneHref}
               className="text-[#0772B8] font-semibold underline"
             >
-              {SITE.phoneDisplay}
+              {brand.phoneDisplay}
             </a>
             .
           </p>

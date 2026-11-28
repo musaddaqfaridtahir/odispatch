@@ -2,10 +2,11 @@
 
 import { useState, FormEvent } from "react";
 import { ArrowRight, CheckCircle2, Phone } from "lucide-react";
-import { SITE } from "@/lib/site";
+import { useCmsSite } from "./CmsSiteContext";
 import { TurnstileWidget } from "./TurnstileWidget";
 
 export function HeroConsultForm() {
+  const { brand } = useCmsSite();
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [mcNumber, setMcNumber] = useState("");
@@ -86,10 +87,10 @@ export function HeroConsultForm() {
                 Callback Request Confirmed ({submittedRef})
               </p>
               <p className="text-xs text-emerald-900 mt-1">
-                An {SITE.name} specialist will contact you shortly. Need urgent
+                An {brand.name} specialist will contact you shortly. Need urgent
                 coverage right now? Call{" "}
-                <a href={SITE.phoneHref} className="font-bold underline">
-                  {SITE.phoneDisplay}
+                <a href={brand.phoneHref} className="font-bold underline">
+                  {brand.phoneDisplay}
                 </a>
                 .
               </p>
@@ -200,10 +201,10 @@ export function HeroConsultForm() {
             <Phone className="h-3 w-3 text-[#0772B8]" />
             Or call 24/7 dispatch directly:{" "}
             <a
-              href={SITE.phoneHref}
+              href={brand.phoneHref}
               className="font-semibold text-[#0772B8] hover:text-[#B45309]"
             >
-              {SITE.phoneDisplay}
+              {brand.phoneDisplay}
             </a>
           </p>
         </form>

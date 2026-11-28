@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { MapPin, DollarSign, Truck, CheckCircle2, Phone } from "lucide-react";
-import { SITE } from "@/lib/site";
+import { getSiteCmsConfig } from "@/lib/cms-db";
 import { LeadCaptureForm } from "@/components/LeadCaptureForm";
 
 export const metadata: Metadata = {
@@ -37,7 +37,9 @@ const OPEN_ROLES = [
   },
 ];
 
-export default function CareersPage() {
+export default async function CareersPage() {
+  const { brand } = await getSiteCmsConfig();
+
   return (
     <>
       <section className="gradient-dark text-white py-16">
@@ -117,11 +119,11 @@ export default function CareersPage() {
               ))}
               <div className="pt-2">
                 <a
-                  href={SITE.phoneHref}
+                  href={brand.phoneHref}
                   className="inline-flex items-center gap-1.5 text-primary-600 font-bold text-xs"
                 >
                   <Phone className="h-3.5 w-3.5" />
-                  Recruiting Desk: {SITE.phoneDisplay}
+                  Recruiting Desk: {brand.phoneDisplay}
                 </a>
               </div>
             </div>

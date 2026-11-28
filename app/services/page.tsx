@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CheckCircle2, Phone, ArrowRight, Globe, Users } from "lucide-react";
-import { SITE } from "@/lib/site";
-import { SUPPORT_SERVICES } from "@/lib/data";
+import { getSiteCmsConfig } from "@/lib/cms-db";
 import { EquipmentIcon } from "@/components/EquipmentIcon";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { CtaBanner } from "@/components/CtaBanner";
 
 export const metadata: Metadata = {
   title: "Trucking Business Services for Owner-Operators & Small Fleets",
-  description: `Compare ${SITE.name} services: flat-rate dispatch ($250/$350 wk), MC authority setup, factoring assistance, DOT compliance, accounting, driver hiring, and custom carrier websites.`,
+  description:
+    "Compare odispatch services: flat-rate dispatch ($250/$350 wk), MC authority setup, factoring assistance, DOT compliance, accounting, driver hiring, and custom carrier websites.",
 };
 
 const SERVICES_FAQS = [
@@ -30,7 +30,9 @@ const SERVICES_FAQS = [
   },
 ];
 
-export default function ServicesPage() {
+export default async function ServicesPage() {
+  const { brand, services } = await getSiteCmsConfig();
+
   return (
     <>
       <section className="gradient-dark text-white py-16 md:py-20">
@@ -39,17 +41,17 @@ export default function ServicesPage() {
             Trucking Business Services for Owner-Operators and Small Fleets
           </h1>
           <p className="mt-4 text-base sm:text-lg text-slate-200 max-w-3xl">
-            Compare the services {SITE.name} offers to independent carriers and
+            Compare the services {brand.name} offers to independent carriers and
             small fleets—covering flat-rate dispatch, authority setup,
             compliance, factoring, accounting, and logbook audits.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <a
-              href={SITE.phoneHref}
+              href={brand.phoneHref}
               className="btn-accent px-6 py-3 text-sm font-bold"
             >
               <Phone className="h-4 w-4" />
-              {SITE.phoneDisplay}
+              {brand.phoneDisplay}
             </a>
             <Link
               href="/get-started/"
@@ -64,7 +66,7 @@ export default function ServicesPage() {
 
       <section className="section-padding bg-white">
         <div className="container-wide space-y-8">
-          {SUPPORT_SERVICES.map((svc) => (
+          {services.map((svc) => (
             <div
               key={svc.id}
               id={svc.id}
@@ -136,9 +138,10 @@ export default function ServicesPage() {
             Outsource Dispatch Without Giving Up Authority Control
           </h2>
           <p className="mt-4 text-[#334155] leading-relaxed">
-            When you work with {SITE.name}, your company keeps its MC authority,
+            When you work with {brand.name}, your company keeps its MC authority,
             rate confirmations in your legal name, and direct broker/factoring
-            payouts. Flat rates: $250/wk semis · $350/wk box &amp; hotshot.
+            payouts. Flat rates: {brand.semiRate}/wk semis ·{" "}
+            {brand.boxHotshotRate}/wk box &amp; hotshot.
           </p>
         </div>
       </section>

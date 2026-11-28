@@ -2,7 +2,7 @@
 
 import { useState, FormEvent } from "react";
 import { CheckCircle2, Send } from "lucide-react";
-import { SITE } from "@/lib/site";
+import { useCmsSite } from "./CmsSiteContext";
 import { TurnstileWidget } from "./TurnstileWidget";
 
 export function LeadCaptureForm({
@@ -20,6 +20,7 @@ export function LeadCaptureForm({
   showMc?: boolean;
   showReason?: boolean;
 }) {
+  const { brand } = useCmsSite();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
@@ -97,10 +98,10 @@ export function LeadCaptureForm({
               Thank You! Request Confirmed ({submittedRef})
             </h3>
             <p className="text-sm text-emerald-900 mt-1.5 leading-relaxed">
-              Our {SITE.name} team has received your inquiry and will follow up
+              Our {brand.name} team has received your inquiry and will follow up
               shortly. For immediate dispatch setup or urgent loads, call{" "}
-              <a href={SITE.phoneHref} className="font-bold underline">
-                {SITE.phoneDisplay}
+              <a href={brand.phoneHref} className="font-bold underline">
+                {brand.phoneDisplay}
               </a>
               .
             </p>
@@ -302,7 +303,7 @@ export function LeadCaptureForm({
       </button>
 
       <p className="text-[11px] text-[#64748B] text-center">
-        By submitting this form, you agree to be contacted by {SITE.name} about
+        By submitting this form, you agree to be contacted by {brand.name} about
         your dispatch request.
       </p>
     </form>

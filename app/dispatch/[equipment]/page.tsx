@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CheckCircle2, MapPin, Phone, ArrowRight } from "lucide-react";
-import { SITE } from "@/lib/site";
+import { getSiteCmsConfig } from "@/lib/cms-db";
 import { EQUIPMENT_LIST, US_STATES } from "@/lib/data";
 import { EquipmentIcon } from "@/components/EquipmentIcon";
 import { HeroConsultForm } from "@/components/HeroConsultForm";
@@ -18,11 +18,12 @@ export async function generateMetadata({
   params: Promise<{ equipment: string }>;
 }): Promise<Metadata> {
   const { equipment } = await params;
-  const eq = EQUIPMENT_LIST.find((e) => e.slug === equipment);
+  const { brand, equipment: equipmentList } = await getSiteCmsConfig();
+  const eq = equipmentList.find((e) => e.slug === equipment);
   if (!eq) return { title: "Dispatch Services" };
   return {
     title: `${eq.name} — ${eq.rate} | No Contracts`,
-    description: `${eq.name} by ${SITE.name}: ${eq.rate}, unlimited loads, no forced dispatch, broker credit vetting, and 24/7 support. Call ${SITE.phoneDisplay}.`,
+    description: `${eq.name} by ${brand.name}: ${eq.rate}, unlimited loads, no forced dispatch, broker credit vetting, and 24/7 support. Call ${brand.phoneDisplay}.`,
   };
 }
 
@@ -32,7 +33,8 @@ export default async function EquipmentPage({
   params: Promise<{ equipment: string }>;
 }) {
   const { equipment } = await params;
-  const eq = EQUIPMENT_LIST.find((e) => e.slug === equipment);
+  const { brand, equipment: equipmentList } = await getSiteCmsConfig();
+  const eq = equipmentList.find((e) => e.slug === equipment);
   if (!eq) notFound();
 
   const topStates = US_STATES.filter((s) =>
@@ -90,9 +92,9 @@ export default async function EquipmentPage({
             </div>
 
             <div className="mt-6 flex flex-wrap gap-3">
-              <a href={SITE.phoneHref} className="btn-accent text-sm font-bold">
+              <a href={brand.phoneHref} className="btn-accent text-sm font-bold">
                 <Phone className="h-4 w-4" />
-                {SITE.phoneDisplay}
+                {brand.phoneDisplay}
               </a>
               <Link
                 href="/get-started/"

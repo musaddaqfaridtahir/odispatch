@@ -1,27 +1,30 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CheckCircle2, Phone, ArrowRight, ShieldCheck, Clock, Award } from "lucide-react";
-import { SITE } from "@/lib/site";
+import { getSiteCmsConfig } from "@/lib/cms-db";
 import { CtaBanner } from "@/components/CtaBanner";
 
 export const metadata: Metadata = {
   title: "About Us",
-  description: `Learn about ${SITE.name} (${SITE.domain}) — built for independent owner-operators and small fleets with flat-rate dispatch, 0% commission, and 24/7 support.`,
+  description:
+    "Learn about odispatch (odispatch.us) — built for independent owner-operators and small fleets with flat-rate dispatch, 0% commission, and 24/7 support.",
 };
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const { brand, equipment } = await getSiteCmsConfig();
+
   return (
     <>
       <section className="gradient-dark text-white py-16 md:py-22">
         <div className="container-wide max-w-4xl">
           <p className="text-[#FEA500] font-semibold text-sm mb-3">
-            About {SITE.name} ({SITE.domain})
+            About {brand.name} ({brand.domain})
           </p>
           <h1 className="text-3xl sm:text-5xl font-extrabold leading-tight">
             Built for Owner-Operators Who Want Straight Answers &amp; Flat Rates
           </h1>
           <p className="mt-5 text-base sm:text-lg text-slate-200 max-w-2xl leading-relaxed">
-            {SITE.name} was built on a practical rule: a truck dispatcher
+            {brand.name} was built on a practical rule: a truck dispatcher
             should earn a straightforward flat weekly rate instead of taking an
             8%–12% commission off every load you haul.
           </p>
@@ -33,8 +36,8 @@ export default function AboutPage() {
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-14">
             {[
               { label: "Commission Cut", value: "0%" },
-              { label: "Semi Flat Rate", value: "$250/wk" },
-              { label: "Equipment Classes", value: "14 Types" },
+              { label: "Semi Flat Rate", value: `${brand.semiRate}/wk` },
+              { label: "Equipment Classes", value: `${equipment.length} Types` },
               { label: "Dispatch Coverage", value: "All 50 States" },
             ].map((stat) => (
               <div
@@ -62,9 +65,10 @@ export default function AboutPage() {
                 same back-office workflow as booking a $2,200 trip.
               </p>
               <p className="text-[#334155] leading-relaxed">
-                At {SITE.name}, semi dispatch stays capped at{" "}
-                <strong>$250/week</strong> and box truck, hotshot, or sprinter
-                van dispatch at <strong>$350/week</strong>. Whenever our desk
+                At {brand.name}, semi dispatch stays capped at{" "}
+                <strong>{brand.semiRate}/week</strong> and box truck, hotshot,
+                or sprinter van dispatch at{" "}
+                <strong>{brand.boxHotshotRate}/week</strong>. Whenever our desk
                 negotiates an extra $300 on your load, 100% of that margin stays
                 with your truck.
               </p>
@@ -83,7 +87,7 @@ export default function AboutPage() {
                 {
                   icon: Clock,
                   title: "24/7 Live Dispatch",
-                  text: `Reach our dispatch desk anytime at ${SITE.phoneDisplay} for delays, detention, or overnight reloads.`,
+                  text: `Reach our dispatch desk anytime at ${brand.phoneDisplay} for delays, detention, or overnight reloads.`,
                 },
                 {
                   icon: Award,
@@ -110,9 +114,9 @@ export default function AboutPage() {
             <Link href="/get-started/" className="btn-accent text-sm">
               Start 3-Day Free Trial <ArrowRight className="h-4 w-4" />
             </Link>
-            <a href={SITE.phoneHref} className="btn-secondary text-sm">
+            <a href={brand.phoneHref} className="btn-secondary text-sm">
               <Phone className="h-4 w-4 text-[#0772B8]" />
-              Call {SITE.phoneDisplay}
+              Call {brand.phoneDisplay}
             </a>
           </div>
         </div>

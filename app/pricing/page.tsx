@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CheckCircle2, Zap, ArrowRight, Phone, ShieldAlert } from "lucide-react";
-import { SITE } from "@/lib/site";
-import { EQUIPMENT_LIST, SUPPORT_SERVICES } from "@/lib/data";
+import { getSiteCmsConfig } from "@/lib/cms-db";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { CtaBanner } from "@/components/CtaBanner";
 
@@ -35,13 +34,17 @@ const PRICING_FAQS = [
   },
 ];
 
-export default function PricingPage() {
+export default async function PricingPage() {
+  const cms = await getSiteCmsConfig();
+  const { brand } = cms;
+
   return (
     <>
       <section className="gradient-dark text-white py-16 md:py-20">
         <div className="container-wide text-center max-w-4xl mx-auto">
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold leading-tight">
-            Truck Dispatch Pricing 2026: $250/Wk Semi · $350 Box/Hotshot
+            Truck Dispatch Pricing 2026: {brand.semiRate}/Wk Semi ·{" "}
+            {brand.boxHotshotRate} Box/Hotshot
           </h1>
           <p className="mt-4 text-base sm:text-lg text-slate-200 max-w-2xl mx-auto">
             Flat weekly rate. Unlimited loads. 0% commission, zero per-load
@@ -49,12 +52,13 @@ export default function PricingPage() {
           </p>
           <div className="mt-6 inline-flex flex-wrap items-center justify-center gap-3 rounded-full bg-white/10 border border-white/15 px-5 py-2.5 text-sm">
             <span>
-              <strong className="text-[#FEA500]">Semi:</strong> $250/wk
+              <strong className="text-[#FEA500]">Semi:</strong>{" "}
+              {brand.semiRate}/wk
             </span>
             <span className="text-slate-400">·</span>
             <span>
               <strong className="text-[#FEA500]">Box / Hotshot:</strong>{" "}
-              $350/wk
+              {brand.boxHotshotRate}/wk
             </span>
           </div>
         </div>
@@ -68,16 +72,17 @@ export default function PricingPage() {
               Pricing Summary
             </div>
             <p className="mt-3 text-sm sm:text-base text-[#334155] leading-relaxed">
-              {SITE.name} charges a flat <strong>$250/week per semi</strong>{" "}
-              (dry van, reefer, flatbed, step deck, power only) and{" "}
-              <strong>$350/week for box truck and hotshot</strong> — unlimited
-              loads, 0% commission, zero setup cost, and month-to-month terms.
-              Start with a 3-day free trial by calling{" "}
+              {brand.name} charges a flat{" "}
+              <strong>{brand.semiRate}/week per semi</strong> (dry van, reefer,
+              flatbed, step deck, power only) and{" "}
+              <strong>{brand.boxHotshotRate}/week for box truck and hotshot</strong>{" "}
+              — unlimited loads, 0% commission, zero setup cost, and
+              month-to-month terms. Start with a 3-day free trial by calling{" "}
               <a
-                href={SITE.phoneHref}
+                href={brand.phoneHref}
                 className="font-bold text-[#0772B8] hover:underline"
               >
-                {SITE.phoneDisplay}
+                {brand.phoneDisplay}
               </a>
               .
             </p>
@@ -109,7 +114,7 @@ export default function PricingPage() {
               </p>
               <div className="mt-6 flex items-baseline gap-2">
                 <span className="text-5xl font-extrabold text-[#0772B8]">
-                  $250
+                  {brand.semiRate}
                 </span>
                 <span className="text-[#64748B] font-semibold">/week</span>
               </div>
@@ -157,7 +162,7 @@ export default function PricingPage() {
               </p>
               <div className="mt-6 flex items-baseline gap-2">
                 <span className="text-5xl font-extrabold text-[#0F172A]">
-                  $350
+                  {brand.boxHotshotRate}
                 </span>
                 <span className="text-[#64748B] font-semibold">/week</span>
               </div>
@@ -230,7 +235,7 @@ export default function PricingPage() {
 
             <div className="rounded-2xl bg-white border-2 border-[#059669] p-6 shadow-md">
               <div className="text-sm font-bold text-[#059669] uppercase">
-                {SITE.name} Flat-Rate
+                {brand.name} Flat-Rate
               </div>
               <div className="mt-4 space-y-2 text-sm">
                 <div className="flex justify-between">
@@ -281,7 +286,7 @@ export default function PricingPage() {
             </p>
           </div>
           <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {SUPPORT_SERVICES.slice(1).map((svc) => (
+            {cms.services.slice(1).map((svc) => (
               <Link
                 key={svc.id}
                 href={svc.href}
@@ -318,7 +323,7 @@ export default function PricingPage() {
               Market Rates by Equipment Type
             </h2>
             <p className="mt-2 text-sm text-[#475569]">
-              National spot benchmarks alongside {SITE.name}&apos;s flat weekly
+              National spot benchmarks alongside {brand.name}&apos;s flat weekly
               fee.
             </p>
           </div>
@@ -336,7 +341,7 @@ export default function PricingPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#F1F5F9]">
-                {EQUIPMENT_LIST.map((eq) => (
+                {cms.equipment.map((eq) => (
                   <tr key={eq.slug} className="hover:bg-[#F8FAFC]">
                     <td className="py-3 px-4 font-semibold">
                       <Link
@@ -371,9 +376,9 @@ export default function PricingPage() {
           </h2>
           <FaqAccordion items={PRICING_FAQS} defaultOpenIndex={0} />
           <div className="mt-8 text-center">
-            <a href={SITE.phoneHref} className="btn-accent text-sm">
+            <a href={brand.phoneHref} className="btn-accent text-sm">
               <Phone className="h-4 w-4" />
-              Questions? Call {SITE.phoneDisplay}
+              Questions? Call {brand.phoneDisplay}
             </a>
           </div>
         </div>

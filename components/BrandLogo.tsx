@@ -5,15 +5,22 @@ import { SITE } from "@/lib/site";
 export function BrandLogo({
   dark = false,
   compact = false,
+  brandName = SITE.name,
+  domainName = SITE.domain,
 }: {
   dark?: boolean;
   compact?: boolean;
+  brandName?: string;
+  domainName?: string;
 }) {
+  const firstChar = brandName.charAt(0).toUpperCase() || "O";
+  const restChars = brandName.slice(1) || "dispatch";
+
   return (
     <Link
       href="/"
       className="inline-flex items-center gap-2.5 group flex-shrink-0"
-      aria-label={`${SITE.name} home`}
+      aria-label={`${brandName} home`}
     >
       <span className="relative flex h-11 w-11 items-center justify-center flex-shrink-0">
         <Image
@@ -22,7 +29,7 @@ export function BrandLogo({
               ? "/images/odispatch-mark-dark.png"
               : "/images/odispatch-mark.png"
           }
-          alt={`${SITE.name} emblem`}
+          alt={`${brandName} emblem`}
           width={44}
           height={44}
           priority={!dark}
@@ -35,8 +42,8 @@ export function BrandLogo({
             dark ? "text-white" : "text-[#0F172A]"
           }`}
         >
-          <span className="text-[#FEA500]">O</span>
-          <span>dispatch</span>
+          <span className="text-[#FEA500]">{firstChar}</span>
+          <span>{restChars}</span>
         </span>
         {!compact && (
           <span
@@ -44,7 +51,7 @@ export function BrandLogo({
               dark ? "text-slate-400" : "text-slate-500"
             }`}
           >
-            {SITE.domain}
+            {domainName}
           </span>
         )}
       </span>

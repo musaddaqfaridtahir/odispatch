@@ -16,15 +16,10 @@ import {
   Truck,
   ExternalLink,
 } from "lucide-react";
-import { SITE } from "@/lib/site";
+import { getSiteCmsConfig } from "@/lib/cms-db";
 import {
-  EQUIPMENT_LIST,
-  PROCESS_STEPS,
-  COMPARISON_ROWS,
-  SUPPORT_SERVICES,
   AUDIENCE_CARDS,
   US_STATES,
-  HOMEPAGE_FAQS,
   TRUSTED_RESOURCES,
   DIRECTORY_COLUMNS,
 } from "@/lib/data";
@@ -34,7 +29,9 @@ import { DirectoryLookupBar } from "@/components/DirectoryLookupBar";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { CtaBanner } from "@/components/CtaBanner";
 
-export default function HomePage() {
+export default async function HomePage() {
+  const cms = await getSiteCmsConfig();
+  const { brand, hero } = cms;
   const first25States = US_STATES.slice(0, 25);
 
   return (
@@ -53,21 +50,16 @@ export default function HomePage() {
             {/* Left Column */}
             <div className="text-white pt-2">
               <p className="text-[#FEA500] font-semibold text-sm sm:text-base mb-4">
-                {SITE.tagline}
+                {brand.tagline}
               </p>
               <h1 className="text-4xl md:text-5xl lg:text-[3.35rem] font-extrabold leading-[1.1] tracking-tight text-white">
-                Flat-Rate Truck Dispatch — Keep Rolling,{" "}
+                {hero.headlinePrefix}{" "}
                 <span className="text-[#FEA500]">
-                  Skip the Load Board Grind
+                  {hero.headlineHighlight}
                 </span>
               </h1>
               <p className="mt-6 text-base sm:text-lg text-slate-200 max-w-xl leading-relaxed">
-                {SITE.name} gives independent carriers a dedicated dispatch desk
-                for a predictable weekly fee — {SITE.semiRate}/week for semis
-                (dry van, reefer, flatbed, step deck, power only) and{" "}
-                {SITE.boxHotshotRate}/week for box trucks, hotshots, and vans.
-                Zero percentage cuts, zero forced loads, and broker checks on
-                every confirmation.
+                {hero.subheadline}
               </p>
 
               <div className="mt-5">
@@ -88,19 +80,19 @@ export default function HomePage() {
                 <div className="grid grid-cols-3 gap-4 mt-3">
                   <div>
                     <div className="text-xl sm:text-2xl font-extrabold text-white">
-                      $3.01
+                      {hero.datDryVan}
                     </div>
                     <div className="text-xs text-slate-300">Dry Van/mi</div>
                   </div>
                   <div>
                     <div className="text-xl sm:text-2xl font-extrabold text-white">
-                      $3.62
+                      {hero.datReefer}
                     </div>
                     <div className="text-xs text-slate-300">Reefer/mi</div>
                   </div>
                   <div>
                     <div className="text-xl sm:text-2xl font-extrabold text-white">
-                      $3.61
+                      {hero.datFlatbed}
                     </div>
                     <div className="text-xs text-slate-300">Flatbed/mi</div>
                   </div>
@@ -108,27 +100,26 @@ export default function HomePage() {
                 <p className="text-[11px] text-slate-300 mt-3 leading-snug">
                   Source:{" "}
                   <a
-                    href="https://www.dat.com/trendlines"
+                    href={hero.datSourceUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1 font-semibold text-[#FEA500] underline underline-offset-2 hover:text-white"
                   >
-                    DAT Freight &amp; Analytics Monthly Trendlines
+                    {hero.datSourceLabel}
                     <ExternalLink className="h-3 w-3" />
                   </a>
-                  . National spot averages provide general market context only,
-                  not a guaranteed load rate or take-home quote.
+                  . {hero.datDisclaimer}
                 </p>
               </div>
 
               {/* Primary Hero CTAs */}
               <div className="mt-7 flex flex-wrap items-center gap-4">
                 <a
-                  href={SITE.phoneHref}
+                  href={brand.phoneHref}
                   className="btn-accent px-6 py-3.5 text-base font-bold"
                 >
                   <Phone className="h-4 w-4" />
-                  {SITE.phoneDisplay}
+                  {brand.phoneDisplay}
                 </a>
                 <Link
                   href="/get-started/"
@@ -166,32 +157,14 @@ export default function HomePage() {
 
               <div className="bg-white rounded-2xl p-6 sm:p-7 text-[#0F172A] shadow-xl border border-[#E2E8F0]">
                 <h2 className="text-lg font-bold text-[#0F172A]">
-                  What Working With Us Looks Like
+                  {hero.workingTitle}
                 </h2>
                 <p className="text-xs sm:text-sm text-[#475569] mt-0.5">
-                  Clear terms, direct broker confirmations, and zero surprises on
-                  settlement day:
+                  {hero.workingSubtitle}
                 </p>
 
                 <ul className="mt-4 space-y-3">
-                  {[
-                    {
-                      title: "We hunt freight while you log safe miles",
-                      sub: "Our desk watches load boards, negotiates rates, and screens lanes",
-                    },
-                    {
-                      title: "Final say stays with the truck owner",
-                      sub: "Review every rate, commodity, and dock window before booking",
-                    },
-                    {
-                      title: "Rate confirmations stay in your MC name",
-                      sub: "Direct billing between your company, brokers, and factoring",
-                    },
-                    {
-                      title: "Broker credit & bond verification first",
-                      sub: "Active authority, $75K BMC-84 bond, and days-to-pay checked",
-                    },
-                  ].map((item) => (
+                  {hero.workingBullets.map((item) => (
                     <li key={item.title} className="flex items-start gap-3">
                       <span className="mt-0.5 flex h-6 w-6 items-center justify-center rounded-full bg-emerald-50 text-[#059669] flex-shrink-0">
                         <CheckCircle2 className="h-4 w-4" />
@@ -211,7 +184,7 @@ export default function HomePage() {
                 <div className="grid grid-cols-2 gap-3 mt-5">
                   <div className="rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] p-3.5 text-center">
                     <div className="text-2xl font-extrabold text-[#0772B8]">
-                      $250
+                      {brand.semiRate}
                       <span className="text-xs font-semibold text-[#64748B]">
                         /wk
                       </span>
@@ -222,7 +195,7 @@ export default function HomePage() {
                   </div>
                   <div className="rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] p-3.5 text-center">
                     <div className="text-2xl font-extrabold text-[#B45309]">
-                      $350
+                      {brand.boxHotshotRate}
                       <span className="text-xs font-semibold text-[#64748B]">
                         /wk
                       </span>
@@ -240,13 +213,9 @@ export default function HomePage() {
 
                 <div className="mt-4 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1] p-3.5 text-xs text-[#334155] leading-relaxed">
                   <span className="font-bold text-[#0772B8]">
-                    Straight talk:
+                    {hero.straightTalkLabel}
                   </span>{" "}
-                  No dispatcher can override soft freight markets. If you
-                  already haul steady contract freight with trusted shippers,
-                  keep doing what works. Our desk pays off when saving 10+
-                  weekly admin hours and tighter broker negotiation lets you run
-                  cleaner, higher-netting weeks.
+                  {hero.straightTalkText}
                 </div>
               </div>
             </div>
@@ -313,7 +282,7 @@ export default function HomePage() {
           </div>
 
           <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-            {EQUIPMENT_LIST.map((eq) => (
+            {cms.equipment.map((eq) => (
               <Link
                 key={eq.slug}
                 href={`/dispatch/${eq.slug}/`}
@@ -366,7 +335,7 @@ export default function HomePage() {
           </div>
 
           <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {PROCESS_STEPS.map((step) => (
+            {cms.processSteps.map((step) => (
               <div
                 key={step.number}
                 className="relative overflow-hidden rounded-xl border border-[#E2E8F0] bg-white p-6 shadow-xs"
@@ -402,7 +371,7 @@ export default function HomePage() {
         <div className="container-wide">
           <div className="text-center max-w-2xl mx-auto">
             <h2 className="text-3xl md:text-4xl font-bold text-[#0F172A]">
-              Why Carriers Choose {SITE.name}
+              Why Carriers Choose {brand.name}
             </h2>
             <p className="mt-2 text-base text-[#334155]">
               Compare transparent flat weekly pricing against traditional
@@ -418,7 +387,7 @@ export default function HomePage() {
                     Feature
                   </th>
                   <th className="py-4 px-5 text-sm font-extrabold text-[#06386B] bg-[#EBF5FC]">
-                    {SITE.name}
+                    {brand.name}
                   </th>
                   <th className="py-4 px-5 text-sm font-bold text-[#475569]">
                     Typical % Dispatch
@@ -426,7 +395,7 @@ export default function HomePage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#F1F5F9] text-sm">
-                {COMPARISON_ROWS.map((row) => (
+                {cms.comparisonRows.map((row) => (
                   <tr key={row.feature} className="hover:bg-[#F8FAFC]">
                     <td className="py-4 px-5 font-semibold text-[#0F172A]">
                       {row.feature}
@@ -458,11 +427,11 @@ export default function HomePage() {
               <ArrowRight className="h-4 w-4" />
             </Link>
             <a
-              href={SITE.phoneHref}
+              href={brand.phoneHref}
               className="btn bg-white border border-[#CBD5E1] text-[#0772B8] hover:bg-[#F8FAFC] px-7 py-3 text-sm sm:text-base font-bold"
             >
               <Phone className="h-4 w-4 text-[#D97706]" />
-              {SITE.phoneDisplay}
+              {brand.phoneDisplay}
             </a>
           </div>
         </div>
@@ -482,7 +451,7 @@ export default function HomePage() {
           </div>
 
           <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {SUPPORT_SERVICES.map((svc) => (
+            {cms.services.map((svc) => (
               <Link
                 key={svc.id}
                 href={svc.href}
@@ -617,7 +586,7 @@ export default function HomePage() {
           </div>
 
           <div className="mt-10 max-w-3xl mx-auto">
-            <FaqAccordion items={HOMEPAGE_FAQS} defaultOpenIndex={0} />
+            <FaqAccordion items={cms.homepageFaqs} defaultOpenIndex={0} />
           </div>
         </div>
       </section>

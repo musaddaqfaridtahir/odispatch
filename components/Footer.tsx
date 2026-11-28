@@ -1,10 +1,25 @@
 import Link from "next/link";
 import { Phone, Mail, MapPin, Clock } from "lucide-react";
 import { BrandLogo } from "./BrandLogo";
-import { SITE } from "@/lib/site";
-import { EQUIPMENT_LIST } from "@/lib/data";
+import {
+  DEFAULT_CMS_CONFIG,
+  type SiteBrandCms,
+} from "@/lib/cms-schema";
+import type { EquipmentItem } from "@/lib/data";
 
-export function Footer() {
+export function Footer({
+  brand = DEFAULT_CMS_CONFIG.brand,
+  equipmentList = DEFAULT_CMS_CONFIG.equipment,
+  footerHeadline = DEFAULT_CMS_CONFIG.hero.footerHeadline,
+  footerSubheadline = DEFAULT_CMS_CONFIG.hero.footerSubheadline,
+  footerDescription = DEFAULT_CMS_CONFIG.hero.footerDescription,
+}: {
+  brand?: SiteBrandCms;
+  equipmentList?: EquipmentItem[];
+  footerHeadline?: string;
+  footerSubheadline?: string;
+  footerDescription?: string;
+}) {
   const footerStates = [
     { name: "Texas", slug: "texas" },
     { name: "California", slug: "california" },
@@ -26,20 +41,19 @@ export function Footer() {
           <div className="flex flex-col md:flex-row items-center justify-between gap-6">
             <div>
               <h3 className="text-2xl md:text-3xl font-bold text-white">
-                Keep Your Authority Moving With Predictable Costs
+                {footerHeadline}
               </h3>
               <p className="text-slate-300 mt-2">
-                Flat-rate weekly dispatch built for independent US owner-operators
-                and small fleets.
+                {footerSubheadline}
               </p>
             </div>
             <div className="flex flex-col sm:flex-row gap-4 w-full md:w-auto">
               <a
-                href={SITE.phoneHref}
+                href={brand.phoneHref}
                 className="btn-accent px-8 py-4 text-base sm:text-lg font-bold"
               >
                 <Phone className="h-5 w-5" aria-hidden="true" />
-                {SITE.phoneDisplay}
+                {brand.phoneDisplay}
               </a>
               <Link
                 href="/contact/"
@@ -57,37 +71,35 @@ export function Footer() {
         {/* Brand + Main Footer Columns */}
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-12 pb-12 border-b border-slate-800">
           <div className="lg:col-span-4 space-y-4">
-            <BrandLogo dark />
+            <BrandLogo dark brandName={brand.name} domainName={brand.domain} />
             <p className="text-sm text-slate-300 leading-relaxed max-w-sm">
-              Independent flat-rate truck dispatching, FMCSA carrier lookup
-              tools, and back-office support designed around carrier control and
-              rate transparency.
+              {footerDescription}
             </p>
             <p className="text-xs text-slate-400">
-              {SITE.tagline} · {SITE.serviceSummary}
+              {brand.tagline} · {brand.serviceSummary}
             </p>
             <div className="space-y-2.5 pt-2 text-sm text-slate-200">
               <a
-                href={SITE.phoneHref}
+                href={brand.phoneHref}
                 className="flex items-center gap-2.5 hover:text-[#FEA500] transition-colors font-semibold"
               >
                 <Phone className="h-4 w-4 text-[#FEA500]" />
-                {SITE.phoneDisplay}
+                {brand.phoneDisplay}
               </a>
               <a
-                href={`mailto:${SITE.email}`}
+                href={`mailto:${brand.email}`}
                 className="flex items-center gap-2.5 hover:text-[#FEA500] transition-colors"
               >
                 <Mail className="h-4 w-4 text-[#FEA500]" />
-                {SITE.email}
+                {brand.email}
               </a>
               <div className="flex items-center gap-2.5 text-slate-300">
                 <MapPin className="h-4 w-4 text-[#FEA500]" />
-                {SITE.address}
+                {brand.address}
               </div>
               <div className="flex items-center gap-2.5 text-slate-300">
                 <Clock className="h-4 w-4 text-[#059669]" />
-                {SITE.availability}
+                {brand.availability}
               </div>
             </div>
           </div>
@@ -136,7 +148,7 @@ export function Footer() {
           <div className="lg:col-span-2">
             <h4 className="font-bold text-white mb-4 text-sm">Dispatch</h4>
             <ul className="space-y-2 text-sm text-slate-300">
-              {EQUIPMENT_LIST.slice(0, 9).map((eq) => (
+              {equipmentList.slice(0, 9).map((eq) => (
                 <li key={eq.slug}>
                   <Link
                     href={`/dispatch/${eq.slug}/`}
@@ -268,7 +280,7 @@ export function Footer() {
 
         {/* Bottom Copyright */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-400">
-          <p>{SITE.legalFooter}</p>
+          <p>{brand.legalFooter}</p>
           <div className="flex items-center gap-6">
             <Link href="/privacy/" className="hover:text-white">
               Privacy

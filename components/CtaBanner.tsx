@@ -1,20 +1,28 @@
+"use client";
+
 import Link from "next/link";
 import { CheckCircle2, Phone, ArrowRight } from "lucide-react";
-import { SITE } from "@/lib/site";
+import { useCmsSite } from "./CmsSiteContext";
 
 export function CtaBanner({
-  title = "Keep More of Every Mile You Run",
-  subtitle = `Built for independent owner-operators and small fleets across the US. Flat weekly pricing, 0% commission, and 24/7 dispatch support.`,
+  title,
+  subtitle,
 }: {
   title?: string;
   subtitle?: string;
 }) {
+  const { brand, ctaTitle, ctaSubtitle } = useCmsSite();
+  const displayTitle = title || ctaTitle;
+  const displaySubtitle = subtitle || ctaSubtitle;
+
   return (
     <section className="section-padding gradient-primary text-white">
       <div className="container-wide text-center">
-        <h2 className="text-3xl md:text-4xl font-bold text-white">{title}</h2>
+        <h2 className="text-3xl md:text-4xl font-bold text-white">
+          {displayTitle}
+        </h2>
         <p className="mt-4 text-base sm:text-lg text-slate-200 max-w-2xl mx-auto">
-          {subtitle}
+          {displaySubtitle}
         </p>
 
         <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5 text-sm font-medium text-white">
@@ -33,11 +41,11 @@ export function CtaBanner({
 
         <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
           <a
-            href={SITE.phoneHref}
+            href={brand.phoneHref}
             className="btn-accent px-7 py-3.5 text-base font-bold shadow-lg"
           >
             <Phone className="h-5 w-5" />
-            {SITE.phoneDisplay}
+            {brand.phoneDisplay}
           </a>
           <Link
             href="/get-started/"

@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MapPin, Phone, CheckCircle2, ArrowRight } from "lucide-react";
-import { SITE } from "@/lib/site";
-import { EQUIPMENT_LIST, US_STATES } from "@/lib/data";
+import { getSiteCmsConfig } from "@/lib/cms-db";
+import { US_STATES } from "@/lib/data";
 import { HeroConsultForm } from "@/components/HeroConsultForm";
 import { CtaBanner } from "@/components/CtaBanner";
 
@@ -13,12 +13,13 @@ export async function generateMetadata({
   params: Promise<{ equipment: string; state: string }>;
 }): Promise<Metadata> {
   const { equipment, state } = await params;
-  const eq = EQUIPMENT_LIST.find((e) => e.slug === equipment);
+  const { brand, equipment: equipmentList } = await getSiteCmsConfig();
+  const eq = equipmentList.find((e) => e.slug === equipment);
   const st = US_STATES.find((s) => s.slug === state);
   if (!eq || !st) return { title: "State Truck Dispatch" };
   return {
     title: `${st.name} ${eq.name} — ${eq.rate}`,
-    description: `${eq.name} in ${st.name} (${st.hub}). Flat ${eq.rate}, unlimited loads, broker vetting, and 24/7 dispatch at ${SITE.domain}.`,
+    description: `${eq.name} in ${st.name} (${st.hub}). Flat ${eq.rate}, unlimited loads, broker vetting, and 24/7 dispatch at ${brand.domain}.`,
   };
 }
 
@@ -28,7 +29,8 @@ export default async function EquipmentStatePage({
   params: Promise<{ equipment: string; state: string }>;
 }) {
   const { equipment, state } = await params;
-  const eq = EQUIPMENT_LIST.find((e) => e.slug === equipment);
+  const { brand, equipment: equipmentList } = await getSiteCmsConfig();
+  const eq = equipmentList.find((e) => e.slug === equipment);
   const st = US_STATES.find((s) => s.slug === state);
   if (!eq || !st) notFound();
 
@@ -46,7 +48,7 @@ export default async function EquipmentStatePage({
             </h1>
             <p className="mt-4 text-base sm:text-lg text-secondary-200 leading-relaxed">
               Running {eq.shortName.toLowerCase()} freight out of{" "}
-              <strong className="text-white">{st.hub}</strong>? {SITE.name}{" "}
+              <strong className="text-white">{st.hub}</strong>? {brand.name}{" "}
               books profitable reloads across {st.name}&apos;s top lanes:{" "}
               {st.freight}.
             </p>
@@ -73,9 +75,9 @@ export default async function EquipmentStatePage({
             </div>
 
             <div className="mt-6 flex flex-wrap gap-3">
-              <a href={SITE.phoneHref} className="btn-accent text-sm font-bold">
+              <a href={brand.phoneHref} className="btn-accent text-sm font-bold">
                 <Phone className="h-4 w-4" />
-                {SITE.phoneDisplay}
+                {brand.phoneDisplay}
               </a>
               <Link
                 href={`/dispatch/${eq.slug}/`}

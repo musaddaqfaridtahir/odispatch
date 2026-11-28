@@ -15,12 +15,27 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { BrandLogo } from "./BrandLogo";
-import { SITE } from "@/lib/site";
-import { EQUIPMENT_LIST, SUPPORT_SERVICES, FREE_TOOLS } from "@/lib/data";
+import {
+  DEFAULT_CMS_CONFIG,
+  type SiteBrandCms,
+} from "@/lib/cms-schema";
+import {
+  FREE_TOOLS,
+  type EquipmentItem,
+  type SupportService,
+} from "@/lib/data";
 
 type OpenMenu = "dispatch" | "resources" | "services" | null;
 
-export function Header() {
+export function Header({
+  brand = DEFAULT_CMS_CONFIG.brand,
+  equipmentList = DEFAULT_CMS_CONFIG.equipment,
+  supportServices = DEFAULT_CMS_CONFIG.services,
+}: {
+  brand?: SiteBrandCms;
+  equipmentList?: EquipmentItem[];
+  supportServices?: SupportService[];
+}) {
   const [openMenu, setOpenMenu] = useState<OpenMenu>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileAccordion, setMobileAccordion] = useState<OpenMenu>(null);
@@ -72,7 +87,7 @@ export function Header() {
             <p className="hidden sm:flex items-center gap-2">
               <span className="inline-flex items-center gap-1.5 bg-white/10 px-2.5 py-0.5 rounded-full text-xs font-medium">
                 <span className="w-2 h-2 bg-[#059669] rounded-full animate-pulse" />
-                {SITE.availability}
+                {brand.availability}
               </span>
               <span className="text-slate-400">|</span>
               <span className="text-xs sm:text-sm text-slate-200">
@@ -81,20 +96,20 @@ export function Header() {
             </p>
             <div className="flex items-center gap-4 mx-auto sm:mx-0">
               <a
-                href={SITE.phoneHref}
+                href={brand.phoneHref}
                 className="flex items-center gap-2 hover:text-[#FEA500] transition-colors font-semibold group text-xs sm:text-sm"
               >
                 <span className="p-1 bg-white/10 rounded-full group-hover:bg-[#FEA500] group-hover:text-[#0F172A] transition-colors">
                   <Phone className="h-3.5 w-3.5" aria-hidden="true" />
                 </span>
-                {SITE.phoneDisplay}
+                {brand.phoneDisplay}
               </a>
               <span className="hidden md:inline text-slate-500">|</span>
               <a
-                href={`mailto:${SITE.email}`}
+                href={`mailto:${brand.email}`}
                 className="hidden md:inline hover:text-[#FEA500] transition-colors text-xs sm:text-sm text-slate-200"
               >
-                {SITE.email}
+                {brand.email}
               </a>
             </div>
           </div>
@@ -106,7 +121,7 @@ export function Header() {
           aria-label="Main navigation"
         >
           <div className="flex items-center justify-between gap-4">
-            <BrandLogo />
+            <BrandLogo brandName={brand.name} domainName={brand.domain} />
 
             {/* Desktop Nav */}
             <div className="hidden lg:flex items-center gap-0.5">
@@ -184,7 +199,7 @@ export function Header() {
                 {openMenu === "services" && (
                   <div className="absolute left-0 top-full mt-2 w-80 bg-white rounded-2xl shadow-xl border border-[#E2E8F0] p-3 z-50">
                     <div className="space-y-1">
-                      {SUPPORT_SERVICES.slice(0, 6).map((svc) => (
+                      {supportServices.slice(0, 6).map((svc) => (
                         <Link
                           key={svc.id}
                           href={svc.href}
@@ -267,7 +282,7 @@ export function Header() {
                 FMCSA Lookup
               </Link>
               <a
-                href={SITE.phoneHref}
+                href={brand.phoneHref}
                 className="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-lg text-sm font-medium text-[#334155] hover:text-[#0772B8] hover:bg-[#F8FAFC] transition-colors"
               >
                 <Phone className="h-4 w-4" />
@@ -305,7 +320,8 @@ export function Header() {
                 <div className="col-span-9">
                   <div className="flex items-center justify-between mb-3">
                     <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">
-                      Equipment Dispatch (Flat $250/wk Semi · $350/wk Box & Hotshot)
+                      Equipment Dispatch (Flat {brand.semiRate}/wk Semi ·{" "}
+                      {brand.boxHotshotRate}/wk Box &amp; Hotshot)
                     </h3>
                     <Link
                       href="/dispatch/"
@@ -316,7 +332,7 @@ export function Header() {
                     </Link>
                   </div>
                   <div className="grid grid-cols-3 gap-2.5">
-                    {EQUIPMENT_LIST.map((eq) => (
+                    {equipmentList.map((eq) => (
                       <Link
                         key={eq.slug}
                         href={`/dispatch/${eq.slug}/`}
@@ -506,7 +522,7 @@ export function Header() {
                 </button>
                 {mobileAccordion === "dispatch" && (
                   <div className="pl-4 pr-2 py-2 grid grid-cols-2 gap-1.5">
-                    {EQUIPMENT_LIST.map((eq) => (
+                    {equipmentList.map((eq) => (
                       <Link
                         key={eq.slug}
                         href={`/dispatch/${eq.slug}/`}
@@ -539,7 +555,7 @@ export function Header() {
                 </button>
                 {mobileAccordion === "services" && (
                   <div className="pl-4 pr-2 py-1 space-y-1">
-                    {SUPPORT_SERVICES.map((svc) => (
+                    {supportServices.map((svc) => (
                       <Link
                         key={svc.id}
                         href={svc.href}
@@ -629,7 +645,7 @@ export function Header() {
       {/* Mobile Sticky Bottom CTA Bar */}
       <div className="md:hidden fixed bottom-0 inset-x-0 z-40 grid grid-cols-2 shadow-[0_-4px_20px_rgba(15,23,42,0.14)] border-t border-[#E2E8F0]">
         <a
-          href={SITE.phoneHref}
+          href={brand.phoneHref}
           className="flex items-center justify-center gap-2 bg-white text-[#06386B] font-bold py-3.5 text-sm"
         >
           <Phone className="h-4 w-4 text-[#0772B8]" />

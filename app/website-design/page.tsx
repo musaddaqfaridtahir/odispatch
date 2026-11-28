@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
 import { CheckCircle2, Globe, Phone, Smartphone, Search, ShieldCheck } from "lucide-react";
-import { SITE } from "@/lib/site";
+import { getSiteCmsConfig } from "@/lib/cms-db";
 import { LeadCaptureForm } from "@/components/LeadCaptureForm";
 import { CtaBanner } from "@/components/CtaBanner";
 
 export const metadata: Metadata = {
   title: "Custom Trucking Website Setup",
-  description: `Launch a mobile-ready carrier website showing your MC/USDOT authority, equipment specs, and contact desk to build broker confidence with ${SITE.name}.`,
+  description:
+    "Launch a mobile-ready carrier website showing your MC/USDOT authority, equipment specs, and contact desk to build broker confidence with odispatch.",
 };
 
-export default function WebsiteDesignPage() {
+export default async function WebsiteDesignPage() {
+  const { brand } = await getSiteCmsConfig();
   return (
     <>
       <section className="gradient-dark text-white py-16 md:py-22">
@@ -89,9 +91,9 @@ export default function WebsiteDesignPage() {
               ))}
             </div>
 
-            <a href={SITE.phoneHref} className="btn-secondary text-sm">
+            <a href={brand.phoneHref} className="btn-secondary text-sm">
               <Phone className="h-4 w-4 text-[#0772B8]" />
-              Questions? Call {SITE.phoneDisplay}
+              Questions? Call {brand.phoneDisplay}
             </a>
           </div>
 

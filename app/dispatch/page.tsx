@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { MapPin, ArrowRight, Phone } from "lucide-react";
-import { SITE } from "@/lib/site";
-import { EQUIPMENT_LIST, US_STATES } from "@/lib/data";
+import { getSiteCmsConfig } from "@/lib/cms-db";
+import { US_STATES } from "@/lib/data";
 import { EquipmentIcon } from "@/components/EquipmentIcon";
 import { CtaBanner } from "@/components/CtaBanner";
 
@@ -12,7 +12,9 @@ export const metadata: Metadata = {
     "Explore flat-rate truck dispatch ($250/wk semi, $350/wk box & hotshot) across all 14 equipment types and all 50 US states at odispatch.us.",
 };
 
-export default function DispatchIndexPage() {
+export default async function DispatchIndexPage() {
+  const { brand, equipment } = await getSiteCmsConfig();
+
   return (
     <>
       <section className="gradient-dark text-white py-16">
@@ -24,17 +26,18 @@ export default function DispatchIndexPage() {
             Truck Dispatch Services for Every Equipment &amp; State
           </h1>
           <p className="mt-4 text-slate-200 text-base sm:text-lg max-w-2xl">
-            Flat $250/week for semi trailers and $350/week for box trucks,
-            hotshots, and sprinter/cargo vans. Unlimited loads, zero forced
-            dispatch, 24/7 support.
+            Flat {brand.semiRate}/week for semi trailers and{" "}
+            {brand.boxHotshotRate}/week for box trucks, hotshots, and
+            sprinter/cargo vans. Unlimited loads, zero forced dispatch, 24/7
+            support.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link href="/get-started/" className="btn-accent text-sm">
               Start 3-Day Free Trial <ArrowRight className="h-4 w-4" />
             </Link>
-            <a href={SITE.phoneHref} className="btn-primary text-sm">
+            <a href={brand.phoneHref} className="btn-primary text-sm">
               <Phone className="h-4 w-4" />
-              {SITE.phoneDisplay}
+              {brand.phoneDisplay}
             </a>
           </div>
         </div>
@@ -44,7 +47,7 @@ export default function DispatchIndexPage() {
       <section className="section-padding bg-[#F8FAFC]">
         <div className="container-wide">
           <h2 className="text-3xl font-bold text-[#0F172A] mb-2">
-            14 Equipment Types Supported
+            {equipment.length} Equipment Types Supported
           </h2>
           <p className="text-[#475569] mb-8">
             Select your trailer or truck class for payload specs, market rate
@@ -52,7 +55,7 @@ export default function DispatchIndexPage() {
           </p>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-            {EQUIPMENT_LIST.map((eq) => (
+            {equipment.map((eq) => (
               <Link
                 key={eq.slug}
                 href={`/dispatch/${eq.slug}/`}
